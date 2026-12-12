@@ -7,6 +7,6 @@ field: OHS
 cover: /assets/blog/climate-cover.jpg
 coverAlt: asASas
 draft: false
-order: 99
+order: ""
 ---
 asASasA
