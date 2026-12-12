@@ -47,7 +47,7 @@ collections:
     fields:
       - { label: Title, name: title, widget: string, hint: "Short and clear, e.g. 'Fire drills on site: how to run one'" }
       - { label: Short description, name: description, widget: text, hint: "One or two sentences. Shown on the post cards." }
-      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD MMM YYYY", time_format: false, picker_utc: true, hint: "Newest date shows first." }
+      - { label: Date and time, name: date, widget: datetime, default: "{{now}}", date_format: "DD MMM YYYY", time_format: "HH:mm", hint: "Filled in with the current time. The newest post shows first on the site." }
       - label: Category
         name: category
         widget: select
@@ -70,7 +70,7 @@ collections:
         widget: markdown
         hint: "Start with one plain sentence that says what the topic is. Use 'Heading 2' for section headings, written as questions."
       - { label: Reading time, name: readTime, widget: string, required: false, hint: "Leave empty: it is worked out from the text." }
-      - { label: Order (same-date posts), name: order, widget: number, value_type: int, default: 99, required: false }
+      - { label: Order (only for posts with the exact same date and time), name: order, widget: number, value_type: int, default: 0, required: false, hint: "Leave as 0." }
       - label: Sources (not shown on the site)
         name: sources
         widget: list
