@@ -1,12 +1,16 @@
 # Admin panel settings (Decap CMS). Open /admin/ on the site to use it.
 #
-# LIVE LOGIN: change "repo" below to the real GitHub repository (owner/name).
-# For email + password login without a GitHub account, connect DecapBridge
-# (see ADMIN-SETUP.md) and paste the backend lines it gives you here.
+# Login: DecapBridge (email + password, Google or Microsoft). Workers are
+# invited by email from the DecapBridge dashboard; there is no open sign-up.
 backend:
-  name: github
+  name: git-gateway
   repo: hussnainsoothmedia-max/abdul-rehman-hse
   branch: main
+  auth_type: pkce
+  base_url: https://auth.decapbridge.com
+  auth_endpoint: /sites/a7120822-d9cd-4d08-aca8-409de6ddb83c/pkce
+  auth_token_endpoint: /sites/a7120822-d9cd-4d08-aca8-409de6ddb83c/token
+  gateway_url: https://gateway.decapbridge.com
   commit_messages:
     create: "Add post: {{slug}}"
     update: "Update post: {{slug}}"
