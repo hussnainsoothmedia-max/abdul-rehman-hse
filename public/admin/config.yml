@@ -38,7 +38,10 @@ collections:
     extension: md
     format: frontmatter
     slug: "{{slug}}"
-    summary: "{{title}} ({{date}})"
+    summary: "{{title}}"
+    # The preview pane shows unstyled text and makes the editor too wide on phones, so it is off.
+    editor:
+      preview: false
     sortable_fields: [date, title, category]
     view_filters:
       - { label: OHS, field: field, pattern: OHS }
