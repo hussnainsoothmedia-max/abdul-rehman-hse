@@ -70,7 +70,7 @@ collections:
         widget: markdown
         hint: "Start with one plain sentence that says what the topic is. Use 'Heading 2' for section headings, written as questions."
       - { label: Reading time, name: readTime, widget: string, required: false, hint: "Leave empty: it is worked out from the text." }
-      - { label: Order (only for posts with the exact same date and time), name: order, widget: number, value_type: int, default: 0, required: false, hint: "Leave as 0." }
+      - { label: Order (only for posts with the exact same date and time), name: order, widget: number, value_type: int, default: 0, required: true, hint: "Leave as 0." }
       - label: Sources (not shown on the site)
         name: sources
         widget: list
