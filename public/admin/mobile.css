@@ -1,0 +1,55 @@
+/* Phone and tablet layout for the Decap CMS admin.
+   Decap has no mobile layout of its own; these rules target its component
+   class names (css-<hash>-ComponentName), which stay the same across builds. */
+
+/* Bigger tap targets and no iOS zoom-on-focus anywhere */
+input, textarea, select, [contenteditable="true"] { font-size: 16px !important; }
+
+@media (max-width: 800px) {
+  html, body { overflow-x: hidden; }
+
+  /* Top bar: wrap instead of overflowing */
+  [class*="-AppHeaderContent"] { flex-wrap: wrap; gap: 6px; padding: 6px 10px !important; min-width: 0 !important; }
+  [class*="-AppHeaderTestRepoIndicator"], [class*="-AppHeaderSiteLink"] { display: none !important; }
+  [class*="-AppHeaderNavList"] { flex: 1 1 auto; }
+
+  /* Main page: one column, no fixed widths */
+  [class*="-AppMainContainer"] { min-width: 0 !important; width: 100% !important; margin: 0 !important; padding: 0 10px !important; }
+  [class*="-CollectionContainer"] { flex-direction: column; margin: 12px 0 !important; }
+  [class*="-SidebarContainer"] { position: static !important; width: 100% !important; max-height: none !important; margin: 0 0 12px !important; }
+  [class*="-CollectionMain"] { padding-left: 0 !important; width: 100%; }
+  [class*="-CollectionTopContainer"] { padding: 14px !important; }
+  [class*="-CollectionControlsContainer"] { flex-wrap: wrap; justify-content: flex-start !important; gap: 4px; }
+
+  /* Post list cards: full width, readable */
+  [class*="-ListCard"], [class*="-ListCardLink"] { width: 100% !important; }
+  [class*="-GridCard"] { width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; }
+
+  /* Editor: form only, full width (the preview pane is turned off in config.yml) */
+  [class*="-EditorContainer"] { min-width: 0 !important; width: 100% !important; overflow-x: hidden; }
+  [class*="-StyledSplitPane"] { width: 100% !important; }
+  [class*="-PreviewPaneContainer"]:not([class*="ControlPaneContainer"]), [class*="-ViewControls"] { display: none !important; }
+  [class*="-PreviewPaneContainer-ControlPaneContainer"] { width: 100% !important; max-width: 100% !important; }
+  [class*="-ControlPaneContainer"] { max-width: 100% !important; width: 100% !important; padding: 0 12px 120px !important; }
+
+  /* Editor top bar: back link and Publish button on one tidy row */
+  [class*="-ToolbarContainer"] { min-width: 0 !important; height: auto !important; min-height: 56px; flex-wrap: wrap; padding: 4px 0; }
+  [class*="-ToolbarSectionBackLink"] { padding: 0 10px !important; flex: 1 1 auto; min-width: 0; }
+  [class*="-BackCollection"] { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px !important; }
+  [class*="-ToolbarSectionMain"] { padding: 0 8px !important; flex: 0 0 auto; border: 0 !important; }
+  [class*="-ToolbarSectionMeta"] { display: none !important; }
+  [class*="-ToolbarSubSectionFirst"] { gap: 6px; }
+
+  /* Form fields */
+  [class*="-ControlContainer"] { margin-top: 18px !important; }
+  [class*="-DateTimeControl"] { flex-wrap: wrap; gap: 6px; }
+  [class*="-DateTimeControl"] input { min-width: 0; width: 100%; }
+
+  /* Text editor toolbar wraps onto two lines */
+  [class*="-EditorControlBar"] { position: sticky; top: 0; z-index: 2; }
+  [class*="-ToolbarContainer"] [class*="-ToolbarToggle"] { margin-left: auto; }
+  [class*="-EditorControlBar"] > div { flex-wrap: wrap; }
+
+  /* Media library (photo picker) fits the screen */
+  [class*="-StyledModal"], [class*="-MediaLibraryModal"] { width: 96vw !important; max-width: 96vw !important; height: 90vh !important; left: 2vw !important; }
+}
