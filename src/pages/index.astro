@@ -1,0 +1,444 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { readTime } from '../lib/read-time';
+
+// newest first (by date); posts with the same date keep their 'order'
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.data.order - b.data.order);
+const [newest, ...more] = posts;
+const latest = more.slice(0, 3);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': '#person',
+  name: 'Abdul Rehman',
+  jobTitle: 'HSE Officer / Safety Supervisor',
+  description: 'HSE Officer and Safety Supervisor with over three years of experience on construction, textile, industrial maintenance and technology installation projects in Pakistan.',
+  telephone: '+92 304 9111273',
+  email: 'mailto:hseabdulrehman273@gmail.com',
+  image: '/assets/portrait.jpg',
+  address: { '@type': 'PostalAddress', addressLocality: 'Burewala', addressRegion: 'Punjab', addressCountry: 'PK' },
+  worksFor: { '@type': 'Organization', name: 'SoothMedia Technologies' },
+  knowsLanguage: ['English', 'Urdu'],
+  knowsAbout: ['Occupational health and safety', 'Environmental health and safety', 'Risk assessment', 'ISO 45001', 'ISO 14001', 'Lockout/tagout', 'Construction safety'],
+  hasCredential: [
+    { '@type': 'EducationalOccupationalCredential', name: 'NEBOSH International General Certificate in Occupational Health and Safety', credentialCategory: 'certificate' },
+    { '@type': 'EducationalOccupationalCredential', name: 'IOSH Managing Safely', credentialCategory: 'certificate' },
+    { '@type': 'EducationalOccupationalCredential', name: 'OSHA 30-Hour', credentialCategory: 'certificate' },
+  ],
+};
+---
+<Base
+  title="Abdul Rehman | HSE Officer / Safety Supervisor"
+  description="Abdul Rehman is an HSE Officer and Safety Supervisor in Burewala, Pakistan, with over three years on construction, textile, industrial maintenance and installation projects. NEBOSH IGC, IOSH Managing Safely, OSHA 30-Hour."
+  type="profile"
+  home
+  jsonld={person}
+>
+
+
+<!-- Hero -->
+<section class="hero" id="home" data-dark aria-labelledby="hero-title">
+  <div class="hero-in">
+    <canvas class="particles" id="particles" aria-hidden="true"></canvas>
+    <img class="particles-fallback" id="particleSrc" src="/assets/portrait-cutout.png" width="335" height="349" alt="" aria-hidden="true">
+
+    <div class="panel">
+      <div class="panel-body">
+        <h1 class="h-title" id="hero-title" aria-label="Safer worksites. Abdul Rehman, HSE Officer and Safety Supervisor.">
+          <span class="ln" aria-hidden="true"><span class="outline">Safer</span></span>
+          <span class="ln" aria-hidden="true"><span class="solid">Worksites<em>.</em></span></span>
+        </h1>
+        <p class="h-tags fade-in">[ NEBOSH · IOSH · OSHA 30 ]</p>
+        <p class="h-intro fade-in d2">I'm Abdul Rehman, an HSE Officer and Safety Supervisor. I inspect sites, write risk assessments and give toolbox talks, mostly on construction projects, textile mills and installation work.</p>
+      </div>
+      <div class="h-ctas fade-in d2">
+        <a class="btn btn-hud light" href="#experience">View my experience
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-hud ghost" href="/assets/Abdul-Rehman-HSE-CV.pdf" download>Download CV
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v9m0 0l-3.5-3.5M8 11l3.5-3.5M2.5 14h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <p class="ticker fade-in d3" aria-label="Status">
+        <span class="k">Availability</span> Immediate <span class="sep" aria-hidden="true">·</span>
+        <span class="k">Based</span> Burewala, PK <span class="sep" aria-hidden="true">·</span>
+        <span class="k">Relocation</span> Open
+      </p>
+    </div>
+
+    <aside class="hud fade-in d2" aria-label="HSE profile summary">
+      <div class="hud-head">HSE stats <span class="dots-line" aria-hidden="true"></span><span class="live">Available</span></div>
+      <div class="hud-stats">
+        <div><b>3+</b><span>Experience_years</span><i aria-hidden="true"></i></div>
+        <div><b>11</b><span>Certifications</span><i aria-hidden="true"></i></div>
+      </div>
+      <dl>
+        <div><dt>Role</dt><dd>HSE Supervisor</dd></div>
+        <div><dt>Sectors</dt><dd>Construction / Textile</dd></div>
+        <div><dt>Core</dt><dd>NEBOSH / IOSH / OSHA</dd></div>
+        <div><dt>Standards</dt><dd>ISO 45001 / 14001</dd></div>
+        <div><dt>Availability</dt><dd>Immediate</dd></div>
+      </dl>
+    </aside>
+
+    <div class="hello fade-in d3">
+      <div><small>Need a safety officer?</small><a href="mailto:hseabdulrehman273@gmail.com">hseabdulrehman273@gmail.com</a></div>
+      <div class="r"><small>Local time</small><b>Burewala <span id="clock">--:--</span></b></div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="sec" id="about" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <div class="about-copy rv">
+      <span class="eyebrow">About</span>
+      <h2 class="display-lg" id="about-title" style="margin-top:16px">Over three years on active sites.</h2>
+      <p class="subhead">I have worked on construction, textile, industrial maintenance and technology installation projects.</p>
+      <p class="muted">My daily work includes hazard identification, risk assessment, site inspections, PPE checks, toolbox talks, incident reporting, emergency response, LOTO and safety records.</p>
+      <p class="muted">Today I work as an HSE Supervisor at SoothMedia Technologies on security surveillance, SSO machine, networking and time &amp; access installation projects. I work to the requirements of ISO 45001 and ISO 14001.</p>
+    </div>
+    <aside class="glance rv" aria-labelledby="glance-title">
+      <h3 id="glance-title">At a glance</h3>
+      <dl>
+        <div><dt>Experience</dt><dd>3+ years in HSE roles</dd></div>
+        <div><dt>Industries</dt><dd>Construction, textile, industrial maintenance, technology installation</dd></div>
+        <div><dt>Core training</dt><dd>NEBOSH IGC, IOSH Managing Safely, OSHA 30-Hour</dd></div>
+        <div><dt>Standards</dt><dd>ISO 45001, ISO 14001</dd></div>
+        <div><dt>Languages</dt><dd>English (professional), Urdu (national)</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- Experience -->
+<section class="sec" id="experience" aria-labelledby="exp-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="eyebrow">Experience</span>
+        <h2 class="display-lg" id="exp-title">Five roles, from mill floor to install site.</h2>
+      </div>
+      <p>Listed with the latest role first.</p>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <span class="tl-rail" aria-hidden="true"><span class="tl-fill"></span></span>
+      <ol class="jobs">
+
+      <li class="job current rv">
+        <span class="job-year">2026<small>Current role</small></span>
+        <h3 class="card-title">HSE Supervisor <span class="badge">Ongoing</span></h3>
+        <span class="job-co">SoothMedia Technologies</span>
+        <span class="job-dates">22 Jul 2026 – Present</span>
+        <dl class="job-meta">
+          <div><dt>Clients</dt><dd>Unilever (all over Pakistan), Coca-Cola, K&amp;NS</dd></div>
+          <div><dt>Project</dt><dd>Installation: security surveillance, SSO machine, networking, time &amp; access</dd></div>
+        </dl>
+      </li>
+
+      <li class="job rv">
+        <span class="job-year">2026<small>Mar – Jun</small></span>
+        <h3 class="card-title">Safety Officer</h3>
+        <span class="job-co">Ahmad Construction Company (ACCO)</span>
+        <span class="job-dates">25 Mar 2026 – 29 Jun 2026</span>
+        <dl class="job-meta">
+          <div><dt>Client</dt><dd>UBL Bank, Burewala</dd></div>
+          <div><dt>Project</dt><dd>Construction of bank</dd></div>
+        </dl>
+      </li>
+
+      <li class="job rv">
+        <span class="job-year">2025<small>Jan 2025 – Feb 2026</small></span>
+        <h3 class="card-title">Safety Officer</h3>
+        <span class="job-co">Robust Construction Solution Pvt. Ltd.</span>
+        <span class="job-dates">4 Jan 2025 – 17 Feb 2026</span>
+        <dl class="job-meta">
+          <div><dt>Project</dt><dd>Construction of Empire Mall, Burewala</dd></div>
+        </dl>
+      </li>
+
+      <li class="job rv">
+        <span class="job-year">2024<small>Sep – Dec</small></span>
+        <h3 class="card-title">Assistant Safety Officer</h3>
+        <span class="job-co">Al-Manan Builders</span>
+        <span class="job-dates">12 Sep 2024 – 9 Dec 2024</span>
+        <dl class="job-meta">
+          <div><dt>Client</dt><dd>DHA (Defence Housing Authority)</dd></div>
+          <div><dt>Project</dt><dd>Renovation of DHA Square, Multan</dd></div>
+        </dl>
+      </li>
+
+      <li class="job rv">
+        <span class="job-year">2023<small>Apr 2023 – Aug 2024</small></span>
+        <h3 class="card-title">Trainee Safety Officer</h3>
+        <span class="job-co">Al-Hamra Hosiery &amp; Textile Mills Pvt. Ltd.</span>
+        <span class="job-dates">25 Apr 2023 – 18 Aug 2024</span>
+        <dl class="job-meta">
+          <div><dt>Project</dt><dd>Renovation of mill and maintenance of machinery</dd></div>
+        </dl>
+      </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- Certifications -->
+<section class="sec" id="certifications" aria-labelledby="cert-title" style="padding-top:32px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="eyebrow">Certifications · OHS &amp; EHS</span>
+        <h2 class="display-lg" id="cert-title">Trained for the hazards on site.</h2>
+      </div>
+      <p>HSE and safety certifications completed through Qanmos College Lahore, plus ISO attendance certificates from NPO Pakistan.</p>
+    </div>
+
+    <ol class="cert-main rv" aria-label="Core certifications">
+      <li><span class="cert-num">01</span><h3>NEBOSH <span class="hl">IGC</span></h3><p>International General Certificate</p></li>
+      <li><span class="cert-num">02</span><h3>IOSH</h3><p>Managing Safely</p></li>
+      <li><span class="cert-num">03</span><h3>OSHA <span class="hl">30</span></h3><p>30-Hour</p></li>
+    </ol>
+
+    <ol class="cert-list rv" aria-label="Further certifications" start="4">
+      <li><span class="n">04</span><span class="t">First Aid</span><span class="by">Qanmos College Lahore</span></li>
+      <li><span class="n">05</span><span class="t">Fire Safety</span><span class="by">Qanmos College Lahore</span></li>
+      <li><span class="n">06</span><span class="t">Chemical Safety</span><span class="by">Qanmos College Lahore</span></li>
+      <li><span class="n">07</span><span class="t">H2S Safety</span><span class="by">Qanmos College Lahore</span></li>
+      <li><span class="n">08</span><span class="t">Confined Space</span><span class="by">Qanmos College Lahore</span></li>
+      <li><span class="n">09</span><span class="t">Work at Height</span><span class="by">Qanmos College Lahore</span></li>
+      <li><span class="n">10</span><span class="t">NEBOSH Online Conference Regarding PPE Rights Certificate</span><span class="by"></span></li>
+      <li><span class="n">11</span><span class="t">ISO 45001 &amp; ISO 14001 Attendance Certifications</span><span class="by">NPO Pakistan</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Core responsibilities (dark band) -->
+<section class="sec dark" id="responsibilities" aria-labelledby="resp-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="eyebrow">Core safety responsibilities</span>
+        <h2 class="display-lg" id="resp-title">What I take care of on every site.</h2>
+      </div>
+      <p>These duties stay the same from one project to the next.</p>
+    </div>
+    <ol class="resp">
+      <li class="rv"><h3>Site safety inspections</h3><p>Walk the site, record unsafe acts and conditions, and follow each one up until it is closed.</p></li>
+      <li class="rv"><h3>HSE policy implementation</h3><p>Put company HSE policies into practice on site.</p></li>
+      <li class="rv"><h3>Promoting safety culture</h3><p>Give toolbox talks and remind crews about safe methods during the shift.</p></li>
+      <li class="rv"><h3>Maintaining safety records</h3><p>Keep inspection, incident and training records up to date.</p></li>
+      <li class="rv"><h3>Protecting workers and site</h3><p>Check that PPE is worn and hazard controls are in place, and keep emergency plans current.</p></li>
+      <li class="rv"><h3>ISO standards compliance</h3><p>Work in line with ISO 45001 and ISO 14001 requirements.</p></li>
+      <li class="rv"><h3>Country regulations</h3><p>Follow the safety laws of the country where the work takes place.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Skills -->
+<section class="sec" id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="eyebrow">Skills &amp; competencies</span>
+        <h2 class="display-lg" id="skills-title">Skills by area.</h2>
+      </div>
+      <p>Grouped by where I use them.</p>
+    </div>
+    <div class="skills">
+      <div class="skill-group rv">
+        <h3 class="card-title">On site <span>05</span></h3>
+        <ul class="chips">
+          <li class="chip">Hazard identification</li>
+          <li class="chip">Risk assessment</li>
+          <li class="chip">Site risk management</li>
+          <li class="chip">PPE compliance</li>
+          <li class="chip">Industrial safety</li>
+        </ul>
+      </div>
+      <div class="skill-group rv">
+        <h3 class="card-title">Safety programme <span>05</span></h3>
+        <ul class="chips">
+          <li class="chip">Health &amp; safety management</li>
+          <li class="chip">Toolbox talks</li>
+          <li class="chip">Incident / accident reporting</li>
+          <li class="chip">Fire &amp; emergency response</li>
+          <li class="chip">Safety documentation</li>
+        </ul>
+      </div>
+      <div class="skill-group rv">
+        <h3 class="card-title">Office &amp; communication <span>02</span></h3>
+        <ul class="chips">
+          <li class="chip">MS Office (Word, Excel, PowerPoint)</li>
+          <li class="chip">English communication</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Education -->
+<section class="sec" id="education" aria-labelledby="edu-title" style="padding-top:48px">
+  <div class="wrap edu">
+    <div class="rv">
+      <span class="eyebrow">Education</span>
+      <h2 class="display-md" id="edu-title" style="margin-top:16px">Education &amp; languages</h2>
+      <ul class="langs" aria-label="Languages">
+        <li>English <span>· Professional</span></li>
+        <li>Urdu <span>· National</span></li>
+      </ul>
+    </div>
+    <ul class="edu-list rv">
+      <li><span class="edu-years">2023–2025</span><div><h3>Intermediate</h3><p>Government Graduate College, Burewala</p></div></li>
+      <li><span class="edu-years">2021–2023</span><div><h3>Matriculation</h3><p>Allama Iqbal Higher Secondary School, Burewala</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Blog teaser -->
+<section class="sec" id="notes" aria-labelledby="notes-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="eyebrow">Field notes</span>
+        <h2 class="display-lg" id="notes-title">Notes on OHS and EHS.</h2>
+      </div>
+      <p>Short articles on workplace health, safety and environmental topics. <a href="/blog/">See all notes</a>.</p>
+    </div>
+    {newest && (
+      <a class="tz-new rv" href={`/blog/${newest.id}/`}>
+        <img src={newest.data.cover} alt={newest.data.coverAlt} width="1600" height="900" loading="lazy" />
+        <span class="tz-nb">
+          <span class="tz-tag">Latest post</span>
+          <span class="tz-m">{newest.data.field} · {newest.data.category} · {fmt(newest.data.date)} · {readTime(newest)} read</span>
+          <h3>{newest.data.title}</h3>
+          <span class="tz-d">{newest.data.description}</span>
+          <span class="tz-r">Read the note</span>
+        </span>
+      </a>
+    )}
+    <div class="tzs">
+      {latest.map((p) => (
+        <a class="tz rv" href={`/blog/${p.id}/`}>
+          <img src={p.data.cover} alt="" width="1600" height="900" loading="lazy" />
+          <span class="tz-b"><span class="tz-m">{p.data.field} · {p.data.category} · {readTime(p)} read</span><h3>{p.data.title}</h3><span class="tz-r">Read the note</span></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="sec" id="contact" aria-labelledby="contact-title" style="padding-top:24px">
+  <div class="wrap">
+    <div class="contact-card rv">
+      <span class="stripe" aria-hidden="true"></span>
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h2 class="display-lg" id="contact-title">Contact Abdul Rehman.</h2>
+        <p class="lead body-lg">Available now and open to relocation. Call or email, or download the CV to share with your team.</p>
+        <div class="contact-ctas">
+          <a class="btn btn-primary" href="tel:+923049111273">Call now
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 2.5h3l1.2 3-1.7 1.1a8 8 0 003.9 3.9l1.1-1.7 3 1.2v3a1 1 0 01-1 1A11.5 11.5 0 012 3.5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-secondary" href="/assets/Abdul-Rehman-HSE-CV.pdf" download>Download CV
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v9m0 0l-3.5-3.5M8 11l3.5-3.5M2.5 14h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="contact-list">
+        <a href="tel:+923049111273">
+          <span class="ci" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 2.5h3l1.2 3-1.7 1.1a8 8 0 003.9 3.9l1.1-1.7 3 1.2v3a1 1 0 01-1 1A11.5 11.5 0 012 3.5a1 1 0 011-1z" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+          <span><small>Phone</small><b>0304 9111273</b></span>
+        </a>
+        <a href="mailto:hseabdulrehman273@gmail.com">
+          <span class="ci" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.5" stroke="#111" stroke-width="1.4"/><path d="M2.5 4.2L8 8.6l5.5-4.4" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+          <span><small>Email</small><b>hseabdulrehman273@gmail.com</b></span>
+        </a>
+        <div>
+          <span class="ci" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 14.5s5-4.4 5-8.3A5 5 0 003 6.2c0 3.9 5 8.3 5 8.3z" stroke="#111" stroke-width="1.4"/><circle cx="8" cy="6.3" r="1.8" stroke="#111" stroke-width="1.4"/></svg></span>
+          <span><small>Location</small><b>Burewala, Punjab, Pakistan</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+(function(){
+  // active nav link while scrolling the homepage
+  var links=document.getElementById('navLinks'), map={};
+  links.querySelectorAll('a[href^="#"]').forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  var spy=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(en.isIntersecting){ var a=map[en.target.id]; if(a){ links.querySelectorAll('a').forEach(function(x){x.classList.remove('active');x.removeAttribute('aria-current')}); a.classList.add('active'); a.setAttribute('aria-current','true'); } }
+  })},{rootMargin:'-45% 0px -50% 0px'});
+  ['home','about','experience','certifications','skills','contact'].forEach(function(id){var s=document.getElementById(id); if(s) spy.observe(s)});
+  // Pakistan local time
+  var clock=document.getElementById('clock');
+  if(clock){ var fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit',hour12:false}); var tick=function(){clock.textContent=fmt.format(new Date())}; tick(); setInterval(tick,30000); }
+})();
+</script>
+<script is:inline>
+/* Particle portrait: dots sampled from the cut-out photo; assembles once, dots part around the cursor */
+(function(){
+  var cv=document.getElementById('particles'), src=document.getElementById('particleSrc');
+  if(!cv||!cv.getContext) return;
+  var ctx=cv.getContext('2d'), reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pts=[], data=null, box=null, imgA=0, W=0,H=0,dpr=1, mouse={x:-9999,y:-9999}, running=false, t0=0;
+  function sample(){
+    var c=document.createElement('canvas'); c.width=src.naturalWidth; c.height=src.naturalHeight;
+    var x=c.getContext('2d'); x.drawImage(src,0,0); data=x.getImageData(0,0,c.width,c.height);
+  }
+  function layout(first){
+    var r=cv.getBoundingClientRect(); dpr=Math.min(window.devicePixelRatio||1,2);
+    W=r.width; H=r.height; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    var iw=data.width, ih=data.height, mobile=W<980;
+    var scale=(mobile?H*0.98:H*0.94)/ih, cx=mobile?W*0.5:W*0.525, ox=cx-iw*scale/2, oy=H-ih*scale;
+    var step=Math.max(2,Math.round(3.2/scale*1.45)), old=pts; pts=[]; box={x:ox,y:oy,w:iw*scale,h:ih*scale};
+    var rnd=function(i){var v=Math.sin(i*12.9898)*43758.5453;return v-Math.floor(v)};
+    for(var y=0;y<ih;y+=step){for(var x=0;x<iw;x+=step){
+      var i=(y*iw+x)*4, a=data.data[i+3]; if(a<110) continue;
+      var raw=(data.data[i]+data.data[i+1]+data.data[i+2])/765, k=y*iw+x;
+      var lum=Math.min(1,Math.max(0,(raw-0.07)/0.55));   // stretch mid-tones so the face reads
+      if(rnd(k)>0.38+lum*0.95) continue;                 // sparser in dark areas
+      var fade=Math.min(1,(ih-y)/(ih*0.22));             // fade toward the bottom
+      var tx=ox+(x+(rnd(k+1)-.5)*step)*scale, ty=oy+(y+(rnd(k+2)-.5)*step)*scale;
+      var p={tx:tx,ty:ty,v:(0.3+0.7*Math.pow(lum,0.5))*fade,s:Math.max(.9,scale*step*(0.34+0.38*lum)),d:rnd(k+3)*0.7};
+      if(first&&!reduce){var ang=rnd(k+4)*6.283,dist=120+rnd(k+5)*380;p.x=tx+Math.cos(ang)*dist;p.y=ty+Math.sin(ang)*dist;}
+      else{p.x=tx;p.y=ty;}
+      p.vx=0;p.vy=0; pts.push(p);
+    }}
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    if(box&&imgA>0){ctx.save();ctx.globalAlpha=imgA;ctx.filter='grayscale(1) brightness(1.2) contrast(1.05)';ctx.drawImage(src,box.x,box.y,box.w,box.h);ctx.restore();}
+    for(var i=0;i<pts.length;i++){var p=pts[i]; ctx.fillStyle='rgba(236,236,236,'+p.v.toFixed(3)+')'; ctx.fillRect(p.x,p.y,p.s,p.s);}
+  }
+  function step(now){
+    var el=(now-t0)/1000, moving=false;
+    if(imgA<0.42){imgA=Math.min(0.42,imgA+0.006);moving=true;}
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i]; if(el<p.d) {moving=true; continue;}
+      var dx=p.tx-p.x, dy=p.ty-p.y, fx=dx*0.06, fy=dy*0.06;
+      var mx=p.x-mouse.x, my=p.y-mouse.y, md=mx*mx+my*my;
+      if(md<6400){var m=Math.sqrt(md)||1, f=(80-m)/80*2.4; fx+=mx/m*f; fy+=my/m*f;}
+      p.vx=(p.vx+fx)*0.82; p.vy=(p.vy+fy)*0.82; p.x+=p.vx; p.y+=p.vy;
+      if(Math.abs(p.vx)+Math.abs(p.vy)>0.05||Math.abs(dx)+Math.abs(dy)>0.5) moving=true;
+    }
+    draw();
+    if(moving) requestAnimationFrame(step); else running=false;
+  }
+  function kick(){ if(!running&&!reduce){running=true; requestAnimationFrame(step);} }
+  function init(){
+    sample(); layout(true); t0=performance.now();
+    if(reduce){imgA=0.42; draw();} else {running=true; requestAnimationFrame(step);}
+    var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){layout(false);draw();},150)});
+    if(!reduce){
+      var hero=document.getElementById('home');
+      hero.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect(); mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top; t0=performance.now()-5000; kick();});
+      hero.addEventListener('pointerleave',function(){mouse.x=mouse.y=-9999; kick();});
+    }
+  }
+  if(src.complete&&src.naturalWidth) init(); else src.addEventListener('load',init);
+})();
+</script>
+</Base>

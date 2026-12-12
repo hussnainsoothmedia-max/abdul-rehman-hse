@@ -1,0 +1,11 @@
+import type { APIRoute } from 'astro';
+
+// Everything is public. Search crawlers and AI search crawlers (OAI-SearchBot,
+// Claude-SearchBot, PerplexityBot) are allowed so the notes can be found and cited.
+// Training-only crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot) are also allowed;
+// add "Disallow: /" blocks for them here if Abdul prefers to opt out of AI training.
+export const GET: APIRoute = ({ site }) => {
+  const lines = ['User-agent: *', 'Allow: /', ''];
+  if (site) lines.push(`Sitemap: ${new URL('/sitemap-index.xml', site).href}`, '');
+  return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

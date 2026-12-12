@@ -1,0 +1,165 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;          // root-relative path, e.g. /assets/portrait.jpg
+  type?: 'website' | 'profile' | 'article';
+  home?: boolean;          // homepage: nav links are in-page anchors
+  jsonld?: object | object[];
+  published?: Date;
+  modified?: Date;
+}
+const { title, description, image = '/assets/portrait.jpg', type = 'website', home = false, jsonld, published, modified } = Astro.props;
+
+const site = Astro.site;
+const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
+const ogImage = site ? new URL(image, site).href : image;
+const h = home ? '' : '/';        // prefix for section anchors on inner pages
+const path = Astro.url.pathname;
+const blogActive = path.startsWith('/blog');
+const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+{canonical && <link rel="canonical" href={canonical}>}
+<meta name="author" content="Abdul Rehman">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:type" content={type}>
+<meta property="og:image" content={ogImage}>
+{canonical && <meta property="og:url" content={canonical}>}
+<meta name="twitter:card" content="summary_large_image">
+{published && <meta property="article:published_time" content={published.toISOString()}>}
+{modified && <meta property="article:modified_time" content={modified.toISOString()}>}
+<meta name="theme-color" content="#f5f1ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Cpath d='M20 33l8 8 16-18' stroke='%23ff5600' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+{site && <link rel="sitemap" href="/sitemap-index.xml">}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+{ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+<slot name="head" />
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href={home ? '#home' : '/'} aria-label="Abdul Rehman, home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#ff5600" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      Abdul Rehman
+    </a>
+    <nav aria-label="Main">
+      <div class="nav-links" id="navLinks">
+        <a href={`${h}#home`}>Home</a>
+        <a href={`${h}#about`}>About</a>
+        <a href={`${h}#experience`}>Experience</a>
+        <a href={`${h}#certifications`}>Certifications</a>
+        <a href={`${h}#skills`}>Skills</a>
+        <a href="/blog/" class={blogActive ? 'active' : undefined} aria-current={blogActive ? 'page' : undefined}>Blog</a>
+        <a href={`${h}#contact`}>Contact</a>
+        <a class="m-cv" href="/assets/Abdul-Rehman-HSE-CV.pdf" download>Download CV (PDF)</a>
+      </div>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a class="btn btn-primary btn-sm nav-cta" href="/assets/Abdul-Rehman-HSE-CV.pdf" download>Download CV
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v9m0 0l-3.5-3.5M8 11l3.5-3.5M2.5 14h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <slot />
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="who">
+        <b>Abdul Rehman</b>
+        <span>HSE Officer / Safety Supervisor</span>
+      </div>
+      <nav aria-label="Footer">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href={`${h}#home`}>Home</a></li>
+          <li><a href={`${h}#about`}>About</a></li>
+          <li><a href={`${h}#experience`}>Experience</a></li>
+          <li><a href={`${h}#certifications`}>Certifications</a></li>
+          <li><a href={`${h}#skills`}>Skills</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href={`${h}#contact`}>Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+923049111273">0304 9111273</a></li>
+          <li><a href="mailto:hseabdulrehman273@gmail.com">hseabdulrehman273@gmail.com</a></li>
+          <li style="font-size:15px">Burewala, Punjab, Pakistan</li>
+          <li><a href="/assets/Abdul-Rehman-HSE-CV.pdf" download>Download CV (PDF)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span id="yr">2026</span> Abdul Rehman. All rights reserved.</span>
+      <a href="#top" style="text-decoration:none">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+(function(){
+  var nav=document.getElementById('nav'), btn=document.getElementById('menuBtn'), links=document.getElementById('navLinks');
+  // nav turns light-on-dark while a dark header ([data-dark]) is under it
+  var dark=document.querySelector('[data-dark]');
+  var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8); nav.classList.toggle('on-dark', !!dark && dark.getBoundingClientRect().bottom>72);};
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+  btn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open); btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+  });
+  links.addEventListener('click',function(e){ if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Open menu');} });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&nav.classList.contains('open')){btn.click();btn.focus();} });
+  // reveal once
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){ if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);} })},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.rv, #timeline').forEach(function(el){io.observe(el)});
+  } else { document.querySelectorAll('.rv, #timeline').forEach(function(el){el.classList.add('in')}); }
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+
+<script is:inline>
+/* CV download: normal hosting uses <a download>; inside Claude's artifact viewer use the downloads capability */
+(function(){
+  if(!(window.claude && typeof window.claude.use==='function')) return;
+  var dlP=window.claude.use('downloads');
+  var toast=document.createElement('div');
+  toast.setAttribute('role','status');
+  toast.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;max-width:min(92vw,460px);background:#111;color:#fff;font:14px/1.45 Inter,system-ui,sans-serif;padding:12px 16px;border-radius:8px;display:none';
+  document.body.appendChild(toast);
+  function say(t){toast.textContent=t;toast.style.display='block';clearTimeout(say.t);say.t=setTimeout(function(){toast.style.display='none'},5000);}
+  document.querySelectorAll('a[download]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      dlP.then(function(dl){
+        if(!dl){say('Download is not available in this preview. Email hseabdulrehman273@gmail.com to get the CV.');return;}
+        return fetch(a.getAttribute('href')).then(function(r){if(!r.ok) throw {code:'unavailable'};return r.blob();})
+          .then(function(b){return dl.save({filename:'Abdul-Rehman-HSE-CV.pdf',data:b});})
+          .catch(function(err){ if(err&&err.code==='declined') return; say('Could not save the CV here. Email hseabdulrehman273@gmail.com to get it.'); });
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

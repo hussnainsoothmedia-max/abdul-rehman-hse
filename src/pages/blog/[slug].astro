@@ -1,0 +1,140 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/blog.css';
+import { getCollection, render } from 'astro:content';
+import { readTime } from '../../lib/read-time';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, all: posts } }));
+}
+
+const { post, all } = Astro.props;
+const { Content, headings } = await render(post);
+const d = post.data;
+const toc = headings.filter((h) => h.depth === 2);
+const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const related = all.filter((p) => p.id !== post.id)
+  .sort((a, b) => Number(b.data.category === d.category) - Number(a.data.category === d.category) || a.data.order - b.data.order)
+  .slice(0, 3);
+
+const site = Astro.site;
+const abs = (p: string) => (site ? new URL(p, site).href : p);
+const url = abs(`/blog/${post.id}/`);
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: d.title,
+    description: d.description,
+    image: abs(d.cover),
+    datePublished: d.date.toISOString(),
+    dateModified: (d.updated ?? d.date).toISOString(),
+    mainEntityOfPage: url,
+    articleSection: d.category,
+    keywords: [d.field, d.category],
+    author: { '@type': 'Person', name: 'Abdul Rehman', jobTitle: 'HSE Officer / Safety Supervisor', url: abs('/') },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+      { '@type': 'ListItem', position: 2, name: 'Field notes', item: abs('/blog/') },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+---
+<Base title={`${d.title} | Abdul Rehman`} description={d.description} image={d.cover} type="article" jsonld={ld} published={d.date} modified={d.updated ?? d.date}>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <article>
+    <header class="a-head" data-dark>
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Field notes</a><span aria-hidden="true">/</span><span>{d.category}</span></nav>
+        <div class="a-kicker"><span class="tag">{d.field}</span><span>{d.category}</span></div>
+        <h1>{d.title}</h1>
+        <p class="lead">{d.description}</p>
+        <div class="a-meta">
+          <span class="who"><img src="/assets/portrait.jpg" alt="" width="44" height="44"><span><b>Abdul Rehman</b>HSE Officer / Safety Supervisor</span></span>
+          <span class="facts">
+            <span>Published <time datetime={d.date.toISOString()}>{fmt(d.date)}</time></span>
+            {d.updated && <span>Updated <time datetime={d.updated.toISOString()}>{fmt(d.updated)}</time></span>}
+            <span>{readTime(post)} read</span>
+          </span>
+          <button class="copy" type="button" id="copyLink" hidden>Copy link</button>
+        </div>
+      </div>
+    </header>
+
+    <figure class="cover">
+      <img src={d.cover} alt={d.coverAlt} width="1600" height="900" fetchpriority="high">
+      {d.coverCredit?.name && (d.coverCredit.id
+        ? <figcaption>Photo: <a href={`https://unsplash.com/photos/${d.coverCredit.id}`} target="_blank" rel="noopener">{d.coverCredit.name}</a> on Unsplash</figcaption>
+        : <figcaption>Photo: {d.coverCredit.name}</figcaption>)}
+    </figure>
+
+    <div class="wrap">
+      <div class="a-body">
+        <aside class="a-side">
+          <div class="stick">
+            <nav class="toc" aria-label="On this page">
+              <h2>On this page</h2>
+              <ol>{toc.map((h) => <li><a href={`#${h.slug}`} data-s={h.slug}>{h.text}</a></li>)}</ol>
+            </nav>
+            <dl class="facts-card">
+              <div><dt>Topic</dt><dd>{d.field} · {d.category}</dd></div>
+              <div><dt>Published</dt><dd>{fmt(d.date)}</dd></div>
+              <div><dt>Reading time</dt><dd>{readTime(post)}</dd></div>
+            </dl>
+          </div>
+        </aside>
+        <div class="prose"><Content /></div>
+      </div>
+
+      <div class="a-foot"><div>
+        <p class="disc">This note is general information, not legal advice. Follow the law and the procedures that apply to your site.</p>
+        <aside class="bio" aria-label="About the author">
+          <img src="/assets/portrait.jpg" alt="" width="72" height="72">
+          <div>
+            <small>Written by</small><b>Abdul Rehman</b>
+            <p>HSE Officer and Safety Supervisor based in Burewala, Pakistan, with experience on construction, textile and installation projects. Holds NEBOSH IGC, IOSH Managing Safely and OSHA 30-Hour certificates.</p>
+            <div class="acts"><a class="p" href="/#contact">Contact Abdul</a><a class="s" href="/#experience">View experience</a></div>
+          </div>
+        </aside>
+      </div></div>
+
+      <section class="related" aria-labelledby="rel-t">
+        <div class="rh"><h2 id="rel-t">More field notes</h2><a href="/blog/">All notes</a></div>
+        <div class="rel-grid">
+          {related.map((x) => (
+            <a class="rc" href={`/blog/${x.id}/`}>
+              <img src={x.data.cover} alt="" loading="lazy" width="1600" height="900">
+              <div><small>{x.data.field} · {x.data.category} · {readTime(x)} read</small><h3>{x.data.title}</h3></div>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <script is:inline>
+  (function(){
+    var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // label table cells with their column heading so tables stack into cards on phones
+    document.querySelectorAll('.prose table').forEach(function(t){
+      var hs=[].map.call(t.querySelectorAll('thead th'),function(th){return th.textContent.trim()});
+      t.querySelectorAll('tbody tr').forEach(function(tr){ [].forEach.call(tr.children,function(td,i){ if(hs[i]) td.setAttribute('data-label',hs[i]); }); });
+      t.classList.add('stack');
+    });
+    var bar=document.getElementById('progress'), prose=document.querySelector('.prose');
+    var links=[].slice.call(document.querySelectorAll('.toc a')), heads=[].slice.call(document.querySelectorAll('.prose h2'));
+    function spy(){ var cur=heads[0]; heads.forEach(function(h){ if(h.getBoundingClientRect().top<140) cur=h; }); links.forEach(function(a){ a.classList.toggle('on', !!cur && a.dataset.s===cur.id); }); }
+    function prog(){ var r=prose.getBoundingClientRect(); var t=Math.min(1,Math.max(0,(innerHeight*.3-r.top)/r.height)); bar.style.transform='scaleX('+t+')'; }
+    addEventListener('scroll',function(){ spy(); if(!rm) prog(); },{passive:true}); spy();
+    links.forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); var t=document.getElementById(a.dataset.s); t.scrollIntoView({behavior: rm?'auto':'smooth'}); history.replaceState(null,'','#'+a.dataset.s); }); });
+    var cb=document.getElementById('copyLink');
+    if(navigator.clipboard){ cb.hidden=false; cb.addEventListener('click',function(){ navigator.clipboard.writeText(location.href.split('#')[0]).then(function(){cb.textContent='Link copied'},function(){cb.textContent='Copy failed'}); setTimeout(function(){cb.textContent='Copy link'},2000); }); }
+  })();
+  </script>
+</Base>

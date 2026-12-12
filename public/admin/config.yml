@@ -1,0 +1,77 @@
+# Admin panel settings (Decap CMS). Open /admin/ on the site to use it.
+#
+# LIVE LOGIN: change "repo" below to the real GitHub repository (owner/name).
+# For email + password login without a GitHub account, connect DecapBridge
+# (see ADMIN-SETUP.md) and paste the backend lines it gives you here.
+backend:
+  name: github
+  repo: OWNER/abdul-rehman-hse
+  branch: main
+  commit_messages:
+    create: "Add post: {{slug}}"
+    update: "Update post: {{slug}}"
+    delete: "Delete post: {{slug}}"
+    uploadMedia: "Upload image: {{path}}"
+
+# On this computer (npx decap-server running) the panel saves straight to the files.
+local_backend: true
+
+# Uploaded photos go here and are shown on the site from /assets/blog/
+media_folder: public/assets/blog
+public_folder: /assets/blog
+
+site_url: /
+display_url: /
+logo_url: /assets/portrait.jpg
+
+collections:
+  - name: blog
+    label: Blog posts
+    label_singular: Post
+    description: "Field notes on OHS and EHS. The newest date shows first on the homepage."
+    folder: src/content/blog
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} ({{date}})"
+    sortable_fields: [date, title, category]
+    view_filters:
+      - { label: OHS, field: field, pattern: OHS }
+      - { label: EHS, field: field, pattern: EHS }
+      - { label: Drafts, field: draft, pattern: true }
+    fields:
+      - { label: Title, name: title, widget: string, hint: "Short and clear, e.g. 'Fire drills on site: how to run one'" }
+      - { label: Short description, name: description, widget: text, hint: "One or two sentences. Shown on the post cards." }
+      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD MMM YYYY", time_format: false, picker_utc: true, hint: "Newest date shows first." }
+      - label: Category
+        name: category
+        widget: select
+        options: [Standards, Site safety, Health, Certification]
+      - { label: Field, name: field, widget: select, options: [OHS, EHS], default: OHS }
+      - { label: Cover photo, name: cover, widget: image, hint: "Landscape photo, at least 1600 px wide." }
+      - { label: Cover photo description, name: coverAlt, widget: string, hint: "What the photo shows, for screen readers. e.g. 'Workers walking to the assembly point'" }
+      - label: Photo credit
+        name: coverCredit
+        widget: object
+        required: false
+        collapsed: true
+        hint: "Only needed for photos you did not take."
+        fields:
+          - { label: Photographer name, name: name, widget: string, required: false }
+          - { label: Unsplash photo id, name: id, widget: string, required: false, hint: "Leave empty unless the photo is from Unsplash." }
+      - { label: Hide from site (draft), name: draft, widget: boolean, default: false, required: false }
+      - label: Post text
+        name: body
+        widget: markdown
+        hint: "Start with one plain sentence that says what the topic is. Use 'Heading 2' for section headings, written as questions."
+      - { label: Reading time, name: readTime, widget: string, required: false, hint: "Leave empty: it is worked out from the text." }
+      - { label: Order (same-date posts), name: order, widget: number, value_type: int, default: 99, required: false }
+      - label: Sources (not shown on the site)
+        name: sources
+        widget: list
+        required: false
+        collapsed: true
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Link, name: url, widget: string }

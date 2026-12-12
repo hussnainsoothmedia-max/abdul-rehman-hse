@@ -1,0 +1,14 @@
+# Netlify settings (free plan). The site rebuilds by itself after every
+# post published from /admin/.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Keep the admin page out of search results
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

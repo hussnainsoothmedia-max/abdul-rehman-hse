@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field notes | Abdul Rehman, HSE Officer</title>
+<meta name="claude:search" content="A blog of occupational and environmental health and safety articles on an HSE Officer's portfolio site. Readers browse posts on ISO 45001, ISO 14001, ISO 45003, heat stress, NEBOSH and lockout/tagout, filter by topic and open each article with key takeaways and sources. Dark header with an outline headline, then cream pages with white cards and orange accents. Also called an HSE blog, safety articles or field notes.">
+<meta name="description" content="Field notes on occupational health and safety (OHS) and environmental health and safety (EHS): ISO 45001, ISO 14001, ISO 45003, heat stress, NEBOSH IGC and lockout/tagout.">
+<meta property="og:title" content="Abdul Rehman | HSE Officer / Safety Supervisor">
+<meta property="og:description" content="HSE Officer and Safety Supervisor with 3+ years on construction, textile and installation sites. Based in Burewala, Pakistan. Available immediately.">
+<meta property="og:type" content="profile">
+<meta property="og:image" content="assets/portrait.jpg">
+<meta name="theme-color" content="#f5f1ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Cpath d='M20 33l8 8 16-18' stroke='%23ff5600' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens: Task GrowthX design system (canvas, surface-1, hairline, ink, accent) */
+:root{
+  --canvas:#f5f1ec; --surface-1:#ffffff; --hairline:#d3cec6;
+  --ink:#111111; --ink-muted:#626260; --ink-subtle:#7b7b78;
+  --on-primary:#ffffff; --inverse-canvas:#000000; --inverse-ink:#ffffff; --inverse-muted:#a9a9a5;
+  --accent:#ff5600;          /* safety orange: decoration, large text, marks */
+  --accent-text:#b83f00;     /* orange for small text on canvas/white (5.0:1 on canvas) */
+  --sans:"Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --space-xxs:4px; --space-xs:8px; --space-sm:12px; --space-md:16px; --space-lg:24px; --space-xl:32px; --space-xxl:48px; --space-section:96px;
+  --radius-xs:4px; --radius-md:8px; --radius-lg:12px; --radius-xl:16px; --radius-xxl:24px; --radius-full:9999px;
+  --wrap:1280px; --gutter:32px;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p,dl,dd,ol,ul{margin:0}
+ul,ol{padding:0;list-style:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:var(--radius-md);z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+
+/* Type */
+.display-xl{font-size:clamp(40px,5.6vw,72px);line-height:1.04;font-weight:500;letter-spacing:clamp(-2px,-.028em,-1px)}
+.display-lg{font-size:clamp(34px,4.2vw,56px);line-height:1.08;font-weight:500;letter-spacing:-1.4px}
+.display-md{font-size:clamp(28px,3vw,40px);line-height:1.15;font-weight:500;letter-spacing:-.8px}
+.headline{font-size:28px;line-height:1.2;font-weight:500;letter-spacing:-.5px}
+.card-title{font-size:22px;line-height:1.25;font-weight:500;letter-spacing:-.3px}
+.subhead{font-size:20px;line-height:1.45;letter-spacing:-.2px}
+.body-lg{font-size:18px;line-height:1.55;letter-spacing:-.1px}
+.body-sm{font-size:14px}
+.caption{font-size:12px;line-height:1.4}
+.muted{color:var(--ink-muted)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;line-height:1.3;color:var(--ink)}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--accent)}
+.hl{color:var(--accent)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:var(--radius-md);font:500 15px/1.2 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s var(--ease)}
+.btn svg{width:16px;height:16px;flex:none;transition:transform .25s var(--ease)}
+.btn-primary{background:var(--ink);color:var(--on-primary)}
+.btn-primary:hover{background:#2b2b2b}
+.btn-primary:hover svg{transform:translateY(2px)}
+.btn-secondary{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-secondary:hover{background:var(--surface-1)}
+.btn-secondary:hover svg{transform:translateY(2px)}
+.btn-light{background:var(--surface-1);color:var(--ink)}
+.btn:active{transform:scale(.98)}
+.btn-sm{min-height:40px;padding:0 16px;font-size:14px}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(245,241,236,.92);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-bottom-color:var(--hairline)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;font-size:17px;letter-spacing:-.3px}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+.brand-mark svg{width:16px;height:16px}
+.nav-links{display:flex;gap:4px}
+.nav-links a{position:relative;font-size:14px;text-decoration:none;color:var(--ink-muted);padding:8px 12px;border-radius:var(--radius-md);transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav-links a.active{color:var(--ink)}
+.nav-links a.active::after{transform:scaleX(1)}
+.m-cv{display:none}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--hairline);background:var(--surface-1);border-radius:var(--radius-md);align-items:center;justify-content:center;cursor:pointer}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--ink);position:relative;transition:background .2s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);transition:transform .25s var(--ease)}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.nav.open .menu-btn span{background:transparent}
+.nav.open .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
+.nav.open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* Hero: particle portrait + frosted panel + stats HUD (layout from a user reference) */
+.nav.on-dark{background:rgba(13,10,8,.82);border-bottom-color:rgba(255,255,255,.06)}
+.nav.on-dark .brand{color:#fff}
+.nav.on-dark .brand-mark{background:#fff}
+.nav.on-dark .brand-mark path{stroke:var(--accent)}
+.nav.on-dark .nav-links a{color:#bdb4ac}
+.nav.on-dark .nav-links a:hover,.nav.on-dark .nav-links a.active{color:#fff}
+.nav.on-dark .nav-cta{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.nav.on-dark .nav-cta:hover{background:#fff;color:var(--ink)}
+.nav.on-dark .menu-btn{background:#1a1512;border-color:#3a302a}
+.nav.on-dark .menu-btn span,.nav.on-dark .menu-btn span::before,.nav.on-dark .menu-btn span::after{background:#fff}
+.nav.on-dark.open .menu-btn span{background:transparent}
+.nav.on-dark:focus-within :focus-visible{outline-color:#fff}
+
+.hero{--h-bg:#090909;--h-ink:#ededed;--h-muted:#8f8f8f;--mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace;position:relative;background:var(--h-bg);color:var(--h-ink);overflow:hidden;margin-top:-72px;padding-top:72px;isolation:isolate}
+.hero :focus-visible{outline-color:#fff}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:4px 4px;opacity:.6}
+.hero-in{position:relative;z-index:1;height:clamp(620px,calc(100svh - 72px),820px)}
+.particles{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block}
+.particles-fallback{position:absolute;left:54%;bottom:0;height:92%;transform:translateX(-50%);opacity:.0}
+.panel{position:absolute;left:12px;top:12px;bottom:12px;width:min(50%,680px);z-index:2;background:rgba(12,12,12,.66);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);border:1px solid #232323;border-radius:6px;display:flex;flex-direction:column;overflow:hidden}
+.panel-body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 64px}
+.h-title{margin:0;font-family:"Anton",Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;font-size:clamp(56px,6.2vw,92px);letter-spacing:-.005em}
+.h-title .ln{display:block;overflow:hidden;padding-top:.06em}
+.h-title .ln > span{display:block;transform:translateY(105%);animation:up .95s var(--ease) forwards}
+.h-title .ln + .ln > span{animation-delay:.1s}
+.h-title .outline{color:transparent;-webkit-text-stroke:1.2px #cfcfcf}
+.h-title .solid{color:#fff}
+.h-title .solid em{font-style:normal;color:var(--accent)}
+.h-tags{display:flex;align-items:center;gap:16px;margin:28px 0 30px;font:400 12px/1 var(--mono);letter-spacing:.3em;color:#b9b9b9;text-transform:uppercase;white-space:nowrap}
+.h-tags::before,.h-tags::after{content:"";flex:1;height:1px;background:#3a3a3a;min-width:24px}
+.h-intro{border-left:1px solid #3a3a3a;padding:6px 0 6px 20px;margin-left:44px;max-width:380px;font:400 14px/1.65 var(--sans);text-transform:uppercase;letter-spacing:.02em;color:#bdbdbd}
+.h-ctas{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0 64px}
+.btn-hud{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;min-height:46px}
+.btn-hud.light{background:#fff;color:#0a0a0a}
+.btn-hud.light:hover{background:var(--accent);color:#0a0a0a}
+.btn-hud.ghost{background:transparent;color:#fff;border-color:#4a4a4a}
+.btn-hud.ghost:hover{border-color:#fff}
+.btn-hud svg{width:14px;height:14px}
+.ticker{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 12px;border-top:1px solid #232323;font:700 13px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:#f0f0f0}
+.ticker .k{font-weight:400;font-size:10px;letter-spacing:.14em;color:#9a9a9a;border:1px solid #4a4a4a;padding:6px 8px}
+.ticker .sep{color:#555;letter-spacing:0}
+.hud{position:absolute;right:44px;top:13%;width:280px;z-index:3;padding:18px 18px 16px;font-family:var(--mono)}
+.hud::before,.hud::after{content:"";position:absolute;width:18px;height:18px;border-color:#5a5a5a;border-style:solid}
+.hud::before{top:0;left:0;border-width:1px 0 0 1px}
+.hud::after{bottom:0;right:0;border-width:0 1px 1px 0}
+.hud-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10px;letter-spacing:.24em;color:#9a9a9a;text-transform:uppercase;padding-bottom:14px;border-bottom:1px solid #1f1f1f}
+.hud-head .dots-line{flex:1;border-bottom:1px dotted #444;margin:0 6px 3px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.08em;color:#fff;border:1px solid #333;border-radius:999px;padding:4px 10px}
+.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.hud-stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:16px 0;border-bottom:1px solid #1f1f1f}
+.hud-stats b{display:block;font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:40px;line-height:1;color:#d9d9d9}
+.hud-stats span{display:block;font-size:10px;letter-spacing:.04em;color:#9a9a9a;margin-top:8px;text-transform:uppercase}
+.hud-stats i{display:block;position:relative;height:1px;background:#3d3d3d;margin-top:12px}
+.hud-stats i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-radius:50%;background:#fff}
+.hud-stats div:first-child i::after{background:var(--accent)}
+.hud dl{margin:0;padding-top:10px}
+.hud dl div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:10.5px;text-transform:uppercase}
+.hud dt{color:#8f8f8f;letter-spacing:.08em}
+.hud dd{margin:0;color:#f2f2f2;font-weight:700;letter-spacing:.04em;text-align:right}
+.hello{position:absolute;right:44px;bottom:30px;z-index:3;display:flex;gap:56px;font-family:var(--mono)}
+.hello small{display:block;font-size:15px;color:#9a9a9a;margin-bottom:6px}
+.hello a,.hello b{font-size:15px;color:#fff;font-weight:400;text-decoration:none}
+.hello a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--accent)}
+.hello .r{text-align:right}
+.hero .fade-in{opacity:0;animation:fade .8s var(--ease) .6s forwards}
+.hero .fade-in.d2{animation-delay:.75s}
+.hero .fade-in.d3{animation-delay:.9s}
+
+/* Sections */
+section{scroll-margin-top:72px}
+.sec{padding:var(--space-section) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:end;margin-bottom:56px}
+.sec-head h2{margin-top:16px}
+.sec-head p{color:var(--ink-muted);max-width:38em}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start}
+.about-copy .subhead{margin:20px 0 24px;max-width:28em}
+.about-copy p+p{margin-top:16px}
+.about-copy p.muted{max-width:36em}
+.glance{background:var(--surface-1);border-radius:var(--radius-lg);padding:var(--space-lg) var(--space-xl)}
+.glance h3{font-size:14px;font-weight:500;color:var(--ink-muted);margin-bottom:8px}
+.glance dl > div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--hairline)}
+.glance dl > div:first-child{border-top:0}
+.glance dt{font-size:14px;color:var(--ink-muted)}
+.glance dd{font-size:15px;font-weight:500}
+
+/* Experience timeline */
+.timeline{position:relative;padding-left:200px}
+.jobs{display:grid;gap:20px}
+.tl-rail{position:absolute;left:150px;top:8px;bottom:8px;width:2px;background:var(--hairline)}
+.tl-fill{position:absolute;left:0;top:0;width:100%;height:100%;background:var(--accent);transform-origin:top;transform:scaleY(0);transition:transform 1.6s var(--ease)}
+.timeline.in .tl-fill{transform:scaleY(1)}
+.job{position:relative;background:var(--surface-1);border-radius:var(--radius-lg);padding:var(--space-lg) var(--space-xl);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;transition:transform .3s var(--ease)}
+.job:hover{transform:translateX(4px)}
+.job-year{position:absolute;left:-200px;top:26px;width:130px;text-align:right;font-size:28px;font-weight:500;letter-spacing:-.8px;color:var(--ink)}
+.job-year small{display:block;font-size:12px;font-weight:400;letter-spacing:0;color:var(--ink-muted);margin-top:2px}
+.job::before{content:"";position:absolute;left:-57px;top:34px;width:14px;height:14px;border-radius:50%;background:var(--canvas);border:3px solid var(--ink)}
+.job.current::before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 5px rgba(255,86,0,.18)}
+.job h3{grid-column:1/-1}
+.job-co{font-size:16px;font-weight:500;color:var(--ink)}
+.job-dates{font-size:14px;color:var(--ink-muted);text-align:right;white-space:nowrap}
+.job-meta{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 24px;margin-top:12px;padding-top:16px;border-top:1px solid var(--hairline)}
+.job-meta dt{font-size:12px;color:var(--ink-muted)}
+.job-meta dd{font-size:14px;margin-top:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;background:var(--ink);color:var(--on-primary);padding:4px 8px;border-radius:var(--radius-xs);vertical-align:middle;margin-left:10px;position:relative;top:-3px}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+/* Certifications */
+.cert-main{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface-1);border-radius:var(--radius-xl);overflow:hidden}
+.cert-main li{padding:var(--space-xl);position:relative}
+.cert-main li+li{border-left:1px solid var(--hairline)}
+.cert-num{font-size:12px;color:var(--ink-muted)}
+.cert-main h3{font-size:clamp(30px,3.2vw,44px);font-weight:500;letter-spacing:-1px;line-height:1.05;margin:40px 0 8px}
+.cert-main h3 .hl{color:var(--accent)}
+.cert-main p{font-size:14px;color:var(--ink-muted)}
+.cert-main li::after{content:"";position:absolute;left:var(--space-xl);top:0;width:40px;height:4px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.cert-main li:hover::after{transform:scaleX(1)}
+.cert-list{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;margin-top:40px}
+.cert-list li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:baseline;padding:18px 0;border-top:1px solid var(--hairline)}
+.cert-list li .n{font-size:13px;color:var(--ink-muted)}
+.cert-list li .t{font-size:17px;font-weight:500;letter-spacing:-.2px}
+.cert-list li .by{font-size:13px;color:var(--ink-muted);text-align:right}
+.cert-note{margin-top:24px;font-size:14px;color:var(--ink-muted)}
+
+/* Responsibilities: the one dark band */
+.dark{background:var(--inverse-canvas);color:var(--inverse-ink)}
+.dark .eyebrow{color:var(--inverse-ink)}
+.dark .sec-head p{color:var(--inverse-muted)}
+.resp{counter-reset:r}
+.resp li{counter-increment:r;display:grid;grid-template-columns:80px 1fr auto;gap:24px;align-items:center;padding:26px 0;border-top:1px solid #2a2a2a;transition:padding .3s var(--ease)}
+.resp li:last-child{border-bottom:1px solid #2a2a2a}
+.resp li::before{content:counter(r,decimal-leading-zero);font-size:14px;color:var(--inverse-muted)}
+.resp li h3{font-size:clamp(24px,3vw,40px);font-weight:500;letter-spacing:-.8px;line-height:1.15}
+.resp li p{font-size:14px;color:var(--inverse-muted);max-width:22em;text-align:right}
+.resp li:hover{padding-left:12px}
+.resp li:hover::before{color:var(--accent)}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.skill-group{background:var(--surface-1);border-radius:var(--radius-lg);padding:var(--space-lg)}
+.skill-group:nth-child(2){margin-top:32px}
+.skill-group h3{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+.skill-group h3 span{font-size:13px;font-weight:400;color:var(--ink-muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;padding:8px 12px;border:1px solid var(--hairline);border-radius:var(--radius-md);background:var(--canvas);transition:border-color .2s,background .2s}
+.chip:hover{border-color:var(--ink);background:var(--surface-1)}
+
+/* Education */
+.edu{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.edu-list li{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:24px 0;border-top:1px solid var(--hairline)}
+.edu-list li:last-child{border-bottom:1px solid var(--hairline)}
+.edu-years{font-size:22px;font-weight:500;letter-spacing:-.4px}
+.edu-list h3{font-size:20px;font-weight:500;letter-spacing:-.3px}
+.edu-list p{font-size:15px;color:var(--ink-muted);margin-top:4px}
+.langs{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.langs li{font-size:14px;background:var(--surface-1);border-radius:var(--radius-md);padding:10px 14px}
+.langs li span{color:var(--ink-muted)}
+
+/* Contact */
+.contact-card{background:var(--surface-1);border-radius:var(--radius-xxl);padding:var(--space-xxl);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;position:relative;overflow:hidden}
+.contact-card h2{margin:16px 0 20px}
+.contact-card .lead{color:var(--ink-muted);max-width:30em}
+.contact-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.contact-list{display:grid;gap:0;align-content:start}
+.contact-list a,.contact-list div{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center;padding:20px 0;border-top:1px solid var(--hairline);text-decoration:none}
+.contact-list > :last-child{border-bottom:1px solid var(--hairline)}
+.ci{width:44px;height:44px;border-radius:var(--radius-md);background:var(--canvas);display:grid;place-items:center;transition:background .2s}
+.ci svg{width:18px;height:18px}
+.contact-list a:hover .ci{background:var(--accent)}
+.contact-list small{display:block;font-size:12px;color:var(--ink-muted)}
+.contact-list b{font-weight:500;font-size:17px;letter-spacing:-.2px;word-break:break-word}
+.stripe{position:absolute;right:0;top:0;width:180px;height:10px;background:repeating-linear-gradient(-45deg,var(--accent) 0 14px,var(--ink) 14px 28px)}
+
+/* Footer */
+footer{padding:64px 0 40px}
+.foot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);gap:40px;padding-bottom:40px;border-bottom:1px solid var(--hairline)}
+.foot h4{font-size:14px;font-weight:500;color:var(--ink-muted);margin:0 0 14px}
+.foot ul{display:grid;gap:8px}
+.foot a{text-decoration:none;font-size:15px}
+.foot a:hover{text-decoration:underline;text-underline-offset:3px}
+.foot .who b{display:block;font-size:22px;font-weight:500;letter-spacing:-.4px}
+.foot .who span{color:var(--ink-muted);font-size:15px}
+.foot-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;font-size:13px;color:var(--ink-muted)}
+
+/* Motion (once only) */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@keyframes up{to{transform:none}}
+@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.hero .fade-in{opacity:1;transform:none}
+  .h-title .ln > span{transform:none}
+  .tl-fill{transform:scaleY(1)}
+}
+
+/* Responsive */
+@media (max-width:1100px){
+}
+@media (max-width:1024px){
+  :root{--gutter:24px;--space-section:80px}
+  .sec-head,.about-grid,.edu{grid-template-columns:1fr;gap:24px}
+  .skills{grid-template-columns:1fr 1fr}
+  .skill-group:nth-child(2){margin-top:0}
+  .skill-group:nth-child(3){grid-column:1/-1}
+  .cert-list{column-gap:32px}
+  .contact-card{grid-template-columns:1fr;padding:var(--space-xl)}
+  .timeline{padding-left:0}
+  .tl-rail{left:7px}
+  .job{margin-left:40px}
+  .job::before{left:-40px}
+  .job-year{position:static;width:auto;text-align:left;grid-column:1/-1;font-size:14px;font-weight:500;letter-spacing:0;color:var(--accent-text);order:-1}
+  .job-year small{display:inline;margin-left:6px}
+}
+@media (max-width:768px){
+  :root{--space-section:72px;--gutter:20px}
+  .nav-links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--canvas);border-bottom:1px solid var(--hairline);padding:8px var(--gutter) 20px}
+  .nav.open .nav-links{display:flex}
+  .nav-links a{font-size:17px;padding:14px 0;border-bottom:1px solid var(--hairline);border-radius:0;color:var(--ink)}
+  .nav-links a::after{display:none}
+  .menu-btn{display:inline-flex}
+  .nav-links a.m-cv{display:block;border-bottom:0;margin-top:12px;background:var(--ink);color:var(--on-primary);border-radius:var(--radius-md);text-align:center;padding:14px}
+  .nav-cta{display:none}
+  .cert-main{grid-template-columns:1fr}
+  .cert-main li+li{border-left:0;border-top:1px solid var(--hairline)}
+  .cert-main h3{margin-top:20px}
+  .cert-list{grid-template-columns:1fr}
+  .cert-list li{grid-template-columns:36px 1fr}
+  .cert-list li .by{grid-column:2;text-align:left;margin-top:-6px}
+  .resp li{grid-template-columns:44px 1fr;gap:12px}
+  .resp li p{grid-column:2;text-align:left}
+  .skills{grid-template-columns:1fr}
+  .job{padding:var(--space-lg);grid-template-columns:1fr}
+  .job-dates{text-align:left;white-space:normal}
+  .edu-list li{grid-template-columns:1fr;gap:4px}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot .who{grid-column:1/-1}
+}
+@media (max-width:480px){
+  .contact-ctas .btn{width:100%}
+  .contact-card{padding:var(--space-lg)}
+  .glance{padding:var(--space-lg)}
+  .glance dl > div{grid-template-columns:1fr;gap:2px}
+  .foot{grid-template-columns:1fr}
+}
+
+/* Hero responsive */
+@media (max-width:1180px){
+  .hud{width:250px;right:28px}
+  .hello{right:28px;gap:32px}
+  .panel-body{padding:0 40px}
+  .h-ctas{margin-left:40px}
+}
+@media (max-width:980px){
+  .hero-in{height:auto;display:flex;flex-direction:column;padding:12px}
+  .particles{position:relative;inset:auto;height:min(100vw,600px);order:1}
+  .panel{position:relative;left:auto;top:auto;bottom:auto;width:auto;order:2;margin-top:-56px;background:rgba(12,12,12,.82)}
+  .panel-body{padding:40px 28px 32px}
+  .h-intro{margin-left:0}
+  .h-ctas{margin:0;padding:0 28px 28px}
+  .hud{position:relative;right:auto;top:auto;width:auto;order:3;margin:20px 4px 0}
+  .hello{position:relative;right:auto;bottom:auto;order:4;justify-content:space-between;margin:24px 4px 20px}
+}
+@media (max-width:560px){
+  .h-title{font-size:clamp(48px,16vw,72px)}
+  .h-tags{letter-spacing:.18em;font-size:11px;gap:10px}
+  .h-ctas .btn{flex:1 1 100%}
+  .hello{flex-direction:column;gap:18px}
+  .hello .r{text-align:left}
+  .ticker{letter-spacing:.14em;font-size:12px}
+}
+@media (max-width:768px){
+  .nav.on-dark .nav-links{background:#090909;border-bottom-color:#222}
+  .nav.on-dark .nav-links a{color:#ededed;border-bottom-color:#222}
+  .nav.on-dark .nav-links a.m-cv{background:#fff;color:var(--ink)}
+}
+
+/* Blog */
+.bh{--mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace;position:relative;background:#090909;color:#ededed;margin-top:-72px;padding:132px 0 64px;overflow:hidden}
+.bh::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:4px 4px;opacity:.6;pointer-events:none}
+.bh .wrap{position:relative}
+.bh h1{margin:0;font-family:"Anton",Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;font-size:clamp(56px,8vw,112px)}
+.bh h1 .o{display:block;color:transparent;-webkit-text-stroke:1.2px #cfcfcf}
+.bh h1 .s{display:block;color:#fff}
+.bh h1 em{font-style:normal;color:var(--accent)}
+.bh-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px;margin-top:28px}
+.bh p{max-width:520px;font-size:17px;line-height:1.55;color:#c9c9c9}
+.bh-tags{font:400 12px/1 var(--mono);letter-spacing:.24em;color:#b9b9b9;text-transform:uppercase}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:40px 0 28px}
+.filters button{font:500 14px/1 var(--sans);min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--hairline);background:var(--surface-1);color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.filters button:hover{border-color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-bottom:var(--space-section)}
+.post-card{display:flex;flex-direction:column;background:var(--surface-1);border-radius:var(--radius-lg);padding:var(--space-lg);text-decoration:none;color:inherit;transition:transform .3s var(--ease)}
+.post-card:hover{transform:translateY(-4px)}
+.post-card:hover h2{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.post-card.wide{grid-column:1/-1}
+.post-card.wide .dek{max-width:60ch}
+.post-card.feat{grid-column:span 2;padding:var(--space-xl);background:#111;color:#f1f1f1}
+.post-card.feat .meta,.post-card.feat .dek{color:#bdbdbd}
+.post-card.feat h2{font-size:clamp(26px,2.6vw,36px)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink-muted)}
+.chip-f{font-size:12px;font-weight:500;padding:4px 8px;border-radius:var(--radius-xs);background:var(--canvas);color:var(--ink)}
+.feat .chip-f{background:var(--accent);color:#111}
+.post-card h2{font-size:21px;font-weight:500;letter-spacing:-.3px;line-height:1.25;margin:18px 0 10px}
+.dek{font-size:15px;line-height:1.55;color:var(--ink-muted);margin:0}
+.more{margin-top:auto;padding-top:22px;font-size:14px;font-weight:500;display:inline-flex;gap:8px;align-items:center}
+.more::after{content:"→";color:var(--accent)}
+/* Article (v2) */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--accent);z-index:60;pointer-events:none}
+body.reading .bh{display:none}
+.a-head{position:relative;background:#0b0b0b;color:#f1f1f1;margin-top:-72px;padding:128px 0 180px;overflow:hidden}
+.a-head::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:4px 4px;pointer-events:none}
+.a-head .wrap{position:relative}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:#a8a8a8;margin-bottom:28px}
+.crumbs a{color:#d6d6d6;text-decoration:none}
+.crumbs a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.crumbs span[aria-hidden]{color:#555}
+.a-kicker{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font:400 12px/1 "Space Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#bdbdbd}
+.a-kicker .tag{background:var(--accent);color:#111;padding:6px 9px;border-radius:4px;letter-spacing:.12em}
+.a-head h1{max-width:20ch;margin:22px 0 20px;font-size:clamp(34px,5vw,64px);line-height:1.04;font-weight:500;letter-spacing:-1.6px;color:#fff}
+.a-head .lead{max-width:62ch;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#c4c4c4;margin:0}
+.a-meta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:36px;padding-top:24px;border-top:1px solid #262626;font-size:14px;color:#bdbdbd}
+.a-meta .who{display:flex;align-items:center;gap:12px}
+.a-meta img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#222;border:2px solid #2a2a2a}
+.a-meta b{display:block;color:#fff;font-weight:500}
+.a-meta .facts{display:flex;flex-wrap:wrap;gap:6px 22px}
+.a-meta .facts span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:middle}
+.copy{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:var(--radius-md);border:1px solid #3a3a3a;background:transparent;color:#f1f1f1;font:500 14px/1 var(--sans);cursor:pointer}
+.copy:hover{border-color:#fff}
+.cover{position:relative;margin:-140px auto 0;max-width:1200px;padding:0 var(--gutter,24px)}
+.cover img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:var(--radius-lg);background:#1a1a1a}
+.cover figcaption,.fig figcaption{font-size:13px;color:var(--ink-muted);margin-top:10px}
+.cover figcaption a,.fig figcaption a{color:inherit}
+.a-body{display:grid;grid-template-columns:260px minmax(0,700px);justify-content:center;gap:72px;padding:56px 0 24px}
+.a-side{position:relative}
+.a-side .stick{position:sticky;top:96px;display:grid;gap:20px}
+.toc h2,.sum h2{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 12px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--hairline)}
+.toc a{display:block;padding:7px 0 7px 16px;margin-left:-1px;border-left:2px solid transparent;font-size:14px;line-height:1.4;color:var(--ink-muted);text-decoration:none;transition:color .2s,border-color .2s}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);border-left-color:var(--accent);font-weight:500}
+.sum{background:#111;color:#f1f1f1;border-radius:var(--radius-lg);padding:22px}
+.sum h2{color:#a9a9a9}
+.sum ol{margin:0;padding:0;list-style:none;counter-reset:t;display:grid;gap:12px}
+.sum li{counter-increment:t;display:grid;grid-template-columns:26px 1fr;font-size:14px;line-height:1.45}
+.sum li::before{content:counter(t,decimal-leading-zero);font:400 12px/1.6 "Space Mono",monospace;color:var(--accent)}
+.prose{font-size:18px;line-height:1.75;color:#1d1d1d}
+.prose > p:first-child{font-size:21px;line-height:1.6;color:var(--ink)}
+.prose p{margin:0 0 20px}
+.prose h2{scroll-margin-top:96px;display:flex;gap:14px;align-items:baseline;font-size:clamp(24px,2.4vw,30px);font-weight:500;letter-spacing:-.6px;line-height:1.2;margin:52px 0 16px;color:var(--ink)}
+.prose h2 .n{flex:none;font:400 13px/1 "Space Mono",monospace;color:var(--accent);letter-spacing:.06em;transform:translateY(-4px)}
+.prose ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:2px}
+.prose li{position:relative;padding:12px 0 12px 34px;border-bottom:1px solid var(--hairline)}
+.prose li:last-child{border-bottom:0}
+.prose li::before{content:"";position:absolute;left:4px;top:20px;width:14px;height:14px;border-radius:4px;background:#fff1e8;box-shadow:inset 0 0 0 1.5px var(--accent)}
+.prose li::after{content:"";position:absolute;left:8.5px;top:23px;width:5px;height:7px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.prose b{font-weight:600;color:var(--ink)}
+.fig{margin:36px 0}
+.fig img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--radius-lg);background:#e6e2dd}
+.callout{display:grid;grid-template-columns:4px 1fr;gap:20px;margin:36px 0;padding:24px 26px;background:var(--surface-1);border-radius:var(--radius-lg)}
+.callout::before{content:"";background:var(--accent);border-radius:2px}
+.callout p{margin:0;font-size:19px;line-height:1.5;color:var(--ink);font-weight:500;letter-spacing:-.2px}
+.callout small{display:block;margin-top:8px;font-size:13px;font-weight:400;color:var(--ink-muted)}
+.a-foot{max-width:1032px;margin:0 auto;display:grid;grid-template-columns:260px minmax(0,700px);justify-content:center;gap:72px}
+.a-foot > div{grid-column:2}
+.refs{margin-top:16px;padding-top:32px;border-top:1px solid var(--hairline)}
+.refs h2{font-size:20px;font-weight:500;margin:0 0 14px}
+.refs ol{margin:0;padding:0;list-style:none;counter-reset:r;display:grid;gap:10px}
+.refs li{counter-increment:r;display:grid;grid-template-columns:34px 1fr;align-items:start;background:var(--surface-1);border-radius:var(--radius-md);padding:14px 16px}
+.refs li::before{content:"[" counter(r) "]";font:400 12px/1.7 "Space Mono",monospace;color:var(--accent)}
+.refs a{color:var(--ink);font-size:15px;font-weight:500;text-decoration:none;line-height:1.4}
+.refs a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.refs .dom{display:block;margin-top:3px;font-size:12px;color:var(--ink-muted)}
+.disc{font-size:13px;color:var(--ink-muted);margin:18px 0 0;padding-left:14px;border-left:2px solid var(--hairline)}
+.bio{display:grid;grid-template-columns:72px 1fr;gap:20px;align-items:center;margin-top:40px;padding:24px;border-radius:var(--radius-lg);background:#111;color:#f1f1f1}
+.bio img{width:72px;height:72px;border-radius:50%;object-fit:cover;background:#222}
+.bio small{display:block;font:400 11px/1 "Space Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#a9a9a9;margin-bottom:6px}
+.bio b{display:block;font-size:18px;font-weight:500}
+.bio p{margin:6px 0 14px;font-size:14px;line-height:1.5;color:#c4c4c4}
+.bio .acts{display:flex;flex-wrap:wrap;gap:10px}
+.bio .acts a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:var(--radius-md);font-size:14px;font-weight:500;text-decoration:none}
+.bio .acts .p{background:var(--accent);color:#111}
+.bio .acts .s{border:1px solid #3a3a3a;color:#f1f1f1}
+.bio .acts a:hover{filter:brightness(1.08)}
+.related{padding:72px 0 var(--space-section)}
+.related .rh{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.related h2{font-size:clamp(26px,3vw,36px);font-weight:500;letter-spacing:-.8px;margin:0}
+.related .rh a{font-size:14px;font-weight:500;color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--accent)}
+.rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rc{display:flex;flex-direction:column;background:var(--surface-1);border-radius:var(--radius-lg);overflow:hidden;text-decoration:none;color:inherit;transition:transform .3s var(--ease)}
+.rc:hover{transform:translateY(-4px)}
+.rc img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#e6e2dd}
+.rc div{padding:18px 20px 22px}
+.rc small{font-size:12px;color:var(--ink-muted)}
+.rc h3{margin:8px 0 0;font-size:18px;font-weight:500;line-height:1.3;letter-spacing:-.2px}
+.rc:hover h3{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+/* thumbnails on list cards */
+.post-card{padding:0;overflow:hidden}
+.post-card .pc-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#e6e2dd}
+.post-card .pc-b{display:flex;flex-direction:column;flex:1;padding:var(--space-lg)}
+.post-card.feat{padding:0;display:grid;grid-template-columns:1.1fr 1fr}
+.post-card.feat .pc-img{aspect-ratio:auto;height:100%;min-height:320px}
+.post-card.feat .pc-b{padding:var(--space-xl)}
+.post-card.wide{display:grid;grid-template-columns:1fr 1.4fr}
+.post-card.wide .pc-img{aspect-ratio:auto;height:100%;min-height:240px}
+.post-card h2{margin-top:14px}
+@media (max-width:1024px){
+  .a-body,.a-foot{grid-template-columns:minmax(0,700px);gap:0}
+  .a-foot > div{grid-column:1}
+  .a-side .stick{position:static}
+  .a-side{margin-bottom:12px}
+  .toc{display:none}
+  .rel-grid{grid-template-columns:1fr 1fr}.rel-grid .rc:nth-child(3){display:none}
+  .post-card.feat,.post-card.wide{grid-template-columns:1fr}
+  .post-card.feat .pc-img,.post-card.wide .pc-img{aspect-ratio:16/9;min-height:0;height:auto}
+}
+@media (max-width:640px){
+  .a-head{padding:108px 0 120px}
+  .cover{margin-top:-90px}
+  .cover img{aspect-ratio:4/3}
+  .copy{margin-left:0}
+  .prose{font-size:17px}.prose > p:first-child{font-size:19px}
+  .rel-grid{grid-template-columns:1fr}.rel-grid .rc:nth-child(3){display:flex}
+  .bio{grid-template-columns:1fr}
+  .callout{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){.progress{display:none}}
+@media (max-width:1024px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .posts{grid-template-columns:1fr}.post-card.feat{grid-column:auto;padding:var(--space-lg)}
+  .next{grid-template-columns:1fr}.take{padding:var(--space-lg)}
+  .bh{padding:116px 0 48px}
+}
+</style>
+</head>
+<body id="top">
+<div class="progress" id="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html#home" aria-label="Abdul Rehman, home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#ff5600" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      Abdul Rehman
+    </a>
+    <nav aria-label="Main">
+      <div class="nav-links" id="navLinks">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#certifications">Certifications</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="blog.html" class="active" aria-current="page">Blog</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="m-cv" href="assets/Abdul-Rehman-HSE-CV.pdf" download>Download CV (PDF)</a>
+      </div>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a class="btn btn-primary btn-sm nav-cta" href="assets/Abdul-Rehman-HSE-CV.pdf" download>Download CV
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v9m0 0l-3.5-3.5M8 11l3.5-3.5M2.5 14h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="bh" id="home" aria-labelledby="blog-title">
+  <div class="wrap">
+    <h1 id="blog-title"><span class="o">Field</span><span class="s">Notes<em>.</em></span></h1>
+    <div class="bh-row">
+      <p>Practical notes on occupational health and safety (OHS) and environmental health and safety (EHS): standards, certifications and site controls, each with its sources.</p>
+      <span class="bh-tags">[ ISO 45001 · ISO 14001 · NEBOSH ]</span>
+    </div>
+  </div>
+</section>
+
+<div id="view"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="who">
+        <b>Abdul Rehman</b>
+        <span>HSE Officer / Safety Supervisor</span>
+      </div>
+      <nav aria-label="Footer">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#experience">Experience</a></li>
+          <li><a href="index.html#certifications">Certifications</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+923049111273">0304 9111273</a></li>
+          <li><a href="mailto:hseabdulrehman273@gmail.com">hseabdulrehman273@gmail.com</a></li>
+          <li style="font-size:15px">Burewala, Punjab, Pakistan</li>
+          <li><a href="assets/Abdul-Rehman-HSE-CV.pdf" download>Download CV (PDF)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span id="yr">2026</span> Abdul Rehman. All rights reserved.</span>
+      <a href="#top" style="text-decoration:none">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const POSTS = [{"slug": "iso-45001-revision-draft-2026", "cat": "Standards", "field": "OHS", "title": "ISO 45001 is being revised: what the 2026 draft means on site", "dek": "The draft of the next ISO 45001 went out for voting in 2026. Here is what is proposed, what is still uncertain, and what a safety officer can do now.", "date": "12 Dec 2026", "read": "4 min", "body": "\n<p>ISO 45001:2018 is still the edition organisations are certified against. But the standard is being revised. Work started in 2024, and the Draft International Standard (DIS) was released for a 12-week ballot that opened on 16 June 2026 and closed on 8 September 2026. Certification bodies expect the final edition in 2027.<\/p>\n<h2>What the draft proposes<\/h2>\n<p>The text can still change before publication, so treat these points as proposals, not requirements:<\/p>\n<ul>\n<li><b>Wider hazard identification<\/b>, so health hazards get the same attention as safety hazards.<\/li>\n<li><b>A new clause on occupational health.<\/b><\/li>\n<li><b>A return-to-work clause<\/b> for workers coming back after injury or illness.<\/li>\n<li><b>A revised clause on external providers<\/b>, which covers contractors and suppliers.<\/li>\n<li><b>The idea of work-related well-being<\/b> is added.<\/li>\n<li>Clause 10.3 (continual improvement) is folded into 10.1.<\/li>\n<\/ul>\n<p>DNV describes the changes as moderate, and larger than the updates to ISO 9001 and ISO 14001.<\/p>\n<h2>Transition<\/h2>\n<p>Several certification bodies expect a three-year transition period after publication, similar to other recent revisions. The final terms have not been set.<\/p>\n<h2>What to do now<\/h2>\n<ul>\n<li>Keep conforming to ISO 45001:2018. Nothing changes for audits until the new edition is published.<\/li>\n<li>Check that your hazard register covers health hazards such as noise, dust, chemicals, heat and psychosocial strain, not only falls and machinery.<\/li>\n<li>Write down how injured or ill workers return to work today, even if it is informal.<\/li>\n<li>Review how contractors are selected, inducted and monitored on site.<\/li>\n<li>Follow the final text when it is published before changing procedures.<\/li>\n<\/ul>\n", "take": ["ISO 45001:2018 remains the edition for certification.", "The 2026 draft adds occupational health, return to work and well-being.", "Publication is expected in 2027, with a transition period after it."], "src": [["DNV: Draft version of ISO 45001 released (2026)", "https://www.dnv.com/news/2026/draft-version-of-iso-45001-released/"], ["Advisera: ISO 45001:2018 vs ISO DIS 45001:2026", "https://advisera.com/articles/iso-45001-2018-vs-iso-dis-45001-2026-main-differences/"], ["LRQA: ISO 45001 revision update", "https://www.lrqa.com/en/latest-news/iso-45001-revision-update-dis-ballot-opening-soon/"], ["SGS: ISO 45001:2027 key updates and transition guidance", "https://www.sgs.com/en-uy/showcases/iso-45001-2027-key-updates-and-transition-guidance"]]}, {"slug": "climate-change-amendment-iso-45001-14001", "cat": "Standards", "field": "EHS", "title": "The climate change amendment to ISO 45001 and ISO 14001, in plain words", "dek": "Two short additions in 2024 now ask every certified organisation to consider climate change. What they say, and how to show an auditor you have done it.", "date": "12 Dec 2026", "read": "3 min", "body": "\n<p>In February 2024, ISO published Amendment 1, \"Climate action changes\", to its management system standards, including ISO 45001 (occupational health and safety) and ISO 14001 (environmental management). It adds two lines to clause 4.<\/p>\n<h2>What changed<\/h2>\n<ul>\n<li><b>Clause 4.1<\/b> (context of the organisation) now ends with: the organisation shall determine whether climate change is a relevant issue.<\/li>\n<li><b>Clause 4.2<\/b> (interested parties) gets a note: relevant interested parties can have requirements related to climate change.<\/li>\n<\/ul>\n<p>The core intent of both clauses has not changed. They already asked organisations to consider every internal and external issue that affects the management system. The amendment makes climate change an issue you must look at on purpose.<\/p>\n<h2>Does this mean managing climate risk?<\/h2>\n<p>Not by itself. The requirement is to <b>consider<\/b> whether climate change is relevant. If it is, it then feeds into scope (4.3) and risks and opportunities (6.1), like any other issue. BSI notes the amendment applied from publication with no transition, and auditors check that it has been considered.<\/p>\n<h2>Why it matters for health and safety<\/h2>\n<p>For OHS, climate shows up as worker exposure: longer and hotter summers, heavy rain and flooding on sites, dust storms and poor air quality. For environmental management under ISO 14001, it touches aspects such as energy use, emissions and the effect of extreme weather on spills and waste.<\/p>\n<h2>How to show you have considered it<\/h2>\n<ul>\n<li>Add climate change to the context or issues register, with a short note on whether it is relevant and why.<\/li>\n<li>List any climate-related expectations from clients, regulators or insurers.<\/li>\n<li>Where it is relevant, link it to specific risks, for example heat stress or flood-prone access routes.<\/li>\n<li>Review the decision in management review.<\/li>\n<\/ul>\n", "take": ["Clause 4.1 now requires deciding whether climate change is relevant.", "Clause 4.2 notes interested parties may have climate requirements.", "Record the decision and link real risks such as heat or flooding."], "src": [["ISO: ISO 45001:2018/Amd 1:2024", "https://www.iso.org/standard/88428.html"], ["BSI: IAF/ISO joint communiqué on climate change", "https://bsigroup.com/en-AE/blog/sustainability-blog/iafiso-joint-communique-on-the-addition-of-climate-change/"], ["Intertek: New climate considerations in ISO standards", "https://www.intertek.com/blog/2024/11-22-new-climate-considerations-in-iso-standards/"], ["NQA: ISO 45001 climate change legal update", "https://nqa.com/en-gb/resources/legal-updates/may-2024/45001-climate-change"]]}, {"slug": "heat-stress-construction-sites", "cat": "Site safety", "field": "OHS", "title": "Heat stress on construction sites: controls that actually work", "dek": "Heat illness builds quietly and can kill. A practical control plan for hot-weather work, from scheduling to emergency response.", "date": "12 Dec 2026", "read": "4 min", "body": "\n<p>Heat is one of the most common hazards on outdoor sites in summer, and one of the easiest to underestimate. Heat exhaustion can turn into heat stroke, which is a medical emergency.<\/p>\n<h2>Know the signs<\/h2>\n<ul>\n<li><b>Heat exhaustion:<\/b> heavy sweating, headache, dizziness, nausea, weakness, cramps.<\/li>\n<li><b>Heat stroke:<\/b> confusion, slurred speech, collapse, seizures, very high body temperature. Call for emergency help at once.<\/li>\n<\/ul>\n<h2>Controls, from strongest to weakest<\/h2>\n<ul>\n<li><b>Plan the work:<\/b> move heavy tasks to cooler hours and use mechanical aids to cut physical effort.<\/li>\n<li><b>Engineering controls:<\/b> shade over work and rest areas, fans or ventilation in enclosed spaces, cooled rest points.<\/li>\n<li><b>Water, rest, shade:<\/b> cool drinking water close to the work, and rest breaks in shade that increase as the temperature rises.<\/li>\n<li><b>Acclimatisation:<\/b> new and returning workers need time to adjust. NIOSH recommends that new workers start at no more than 20% of the usual duration on day one and increase by no more than 20% each day.<\/li>\n<li><b>Monitoring:<\/b> check the heat index or WBGT, and use a buddy system so workers watch each other.<\/li>\n<li><b>PPE choice:<\/b> light, breathable clothing where the task allows; remember that some PPE adds heat load.<\/li>\n<\/ul>\n<h2>Emergency response<\/h2>\n<p>Every site needs a written heat emergency plan: who calls for help, how to reach the site, and how to cool a worker fast (move to shade, remove extra clothing, cool with water and air) while help arrives. Toolbox talks before the hot season make the plan real.<\/p>\n<h2>The regulatory picture<\/h2>\n<p>In the United States, OSHA proposed a federal heat injury and illness prevention standard on 30 August 2024. It is still pending with no final rule. In April 2026 OSHA issued a revised National Emphasis Program on heat, in place for five years. Whatever the local law, the duty to protect workers from foreseeable hazards applies.<\/p>\n", "take": ["Heat stroke is an emergency: cool the worker and call for help.", "Acclimatise new workers gradually over the first days.", "Water, rest and shade plus scheduling are the core controls."], "src": [["NIOSH: Heat stress", "https://www.cdc.gov/niosh/heat-stress/"], ["DLA Piper: OSHA proposed heat rule (April 2026)", "https://www.dlapiper.com/en-au/insights/publications/2026/04/osha-proposed-heat-rule"], ["Sidley: OSHA's updated National Emphasis Program for heat illness", "https://environmentalhealthsafetybrief.sidley.com/2026/04/17/hot-off-the-press-what-employers-should-know-about-oshas-updated-national-emphasis-program-for-heat-illness/"]]}, {"slug": "psychosocial-risk-iso-45003", "cat": "Health", "field": "OHS", "title": "Psychosocial risk on site: a practical look at ISO 45003", "dek": "Long shifts, pressure to rush and poor communication are hazards too. How ISO 45003 helps fold them into normal risk management.", "date": "12 Dec 2026", "read": "3 min", "body": "\n<p>ISO 45003:2021 gives guidelines for managing psychological health and safety risks inside an OH&amp;S management system based on ISO 45001. It is guidance, not a certification standard, and it applies to organisations of every size and sector.<\/p>\n<h2>What counts as a psychosocial hazard<\/h2>\n<p>The standard groups hazards into how work is organised, social factors, and the work environment, equipment and hazardous tasks. On construction and industrial sites that can look like:<\/p>\n<ul>\n<li>Long or irregular shifts and tight deadlines that push people to rush.<\/li>\n<li>Unclear roles, poor communication or conflicting instructions.<\/li>\n<li>Bullying, harassment or lack of support from supervisors.<\/li>\n<li>Working alone or in remote locations.<\/li>\n<li>Job insecurity on short contracts.<\/li>\n<\/ul>\n<h2>Why it is a safety issue<\/h2>\n<p>Stress and fatigue reduce attention. A tired, pressured worker is more likely to skip a permit step or take a shortcut at height. ISO's position is that psychosocial risks should be managed like any other risk, through the same management system.<\/p>\n<h2>Putting it into practice<\/h2>\n<ul>\n<li>Include psychosocial hazards in hazard identification and risk assessment.<\/li>\n<li>Involve workers at every stage. The standard treats worker participation as critical.<\/li>\n<li>Use controls that change the work, such as realistic schedules, clear task allocation and fair rotas, before relying on training alone.<\/li>\n<li>Give supervisors simple ways to spot fatigue and stress, and a route to act on it.<\/li>\n<\/ul>\n<p>The draft revision of ISO 45001 also adds work-related well-being, so this area is likely to get more attention in audits.<\/p>\n", "take": ["ISO 45003 is guidance for psychosocial risk within ISO 45001.", "Fatigue and pressure raise the chance of unsafe acts.", "Change the work first; involve workers throughout."], "src": [["ISO: Psychosocial health in the workplace", "https://www.iso.org/ohs/mental-health-workplace"], ["ISO 45003:2021 standard page", "https://www.iso.org/standard/64283.html"], ["BSI: ISO 45003 blog", "https://bsigroup.com/de-AT/blog/health-and-safety-blog/45003-blog-piece"]]}, {"slug": "nebosh-igc-ig1-ig2-explained", "cat": "Certification", "field": "OHS", "title": "NEBOSH IGC explained: what IG1 and IG2 actually test", "dek": "The NEBOSH International General Certificate is one of the most requested HSE qualifications. How it is assessed, and why employers value it.", "date": "12 Dec 2026", "read": "3 min", "body": "\n<p>The NEBOSH International General Certificate in Occupational Health and Safety (IGC) is a widely recognised foundation qualification for safety officers. It is built on international standards rather than one country's law, which is why employers across regions ask for it.<\/p>\n<h2>Two units, both required<\/h2>\n<ul>\n<li><b>Unit IG1, Management of health and safety:<\/b> assessed by an open-book examination of 4 hours. It covers how health and safety is managed: leadership, culture, risk management, monitoring and review.<\/li>\n<li><b>Unit IG2, Risk assessment:<\/b> a practical assessment of about 3 hours, carried out in the learner's own workplace. The learner identifies hazards, evaluates risk and recommends controls.<\/li>\n<\/ul>\n<p>According to NEBOSH, elements 5 to 11 of the syllabus are assessed only through the practical IG2 unit, and both units must be passed to receive the full certificate.<\/p>\n<h2>Why it matters to employers<\/h2>\n<p>IG2 means the holder has produced a real risk assessment in a real workplace, not only passed a written test. Combined with IOSH Managing Safely (managing safely in a team) and OSHA 30-Hour Outreach training (US-based hazard awareness for construction or general industry), it gives a recruiter a quick read of both management knowledge and site-level hazard awareness.<\/p>\n<h2>How the knowledge shows up on site<\/h2>\n<ul>\n<li>Structured risk assessments that rank hazards and follow the hierarchy of controls.<\/li>\n<li>Clear inspection and incident reporting.<\/li>\n<li>Toolbox talks grounded in the actual hazards of the job.<\/li>\n<\/ul>\n", "take": ["IGC = IG1 open-book exam + IG2 workplace risk assessment.", "Both units must be passed for the full certificate.", "IG2 proves practical risk assessment in a real workplace."], "src": [["NEBOSH: International General Certificate", "https://www.nebosh.org.uk/qualifications/international-general-certificate/"], ["NEBOSH: IGC learning partner guide (v3.2)", "https://www.nebosh.org.uk/documents/ig-lp-syllabus-guide/igc-lp-guide-v3.2.pdf"], ["NEBOSH: IG2 guidance", "https://www.nebosh.org.uk/documents/ig2-guidance/ig2-guidance-v4-en.pdf"]]}, {"slug": "hierarchy-of-controls-and-loto", "cat": "Site safety", "field": "OHS", "title": "Hierarchy of controls and LOTO: getting energy isolation right", "dek": "PPE is the last line of defence, not the first. How the hierarchy of controls shapes decisions, with lockout/tagout as a worked example.", "date": "12 Dec 2026", "read": "4 min", "body": "\n<p>The hierarchy of controls ranks ways of reducing risk from most to least effective. NIOSH lists five levels:<\/p>\n<ul>\n<li><b>Elimination:<\/b> physically remove the hazard.<\/li>\n<li><b>Substitution:<\/b> replace it with something less hazardous.<\/li>\n<li><b>Engineering controls:<\/b> isolate people from the hazard (guards, ventilation, barriers).<\/li>\n<li><b>Administrative controls:<\/b> change the way people work (procedures, permits, training, signs).<\/li>\n<li><b>PPE:<\/b> protect the worker with equipment. It is the least effective because it depends on correct fit and use every time.<\/li>\n<\/ul>\n<h2>Worked example: maintenance on machinery<\/h2>\n<p>Machinery maintenance is where many serious injuries happen, often because a machine starts up or releases stored energy while someone is working on it. In the United States, OSHA's standard on the control of hazardous energy (29 CFR 1910.147) sets out lockout/tagout (LOTO) requirements.<\/p>\n<h2>The LOTO sequence<\/h2>\n<ul>\n<li><b>Prepare:<\/b> know every energy source: electrical, hydraulic, pneumatic, mechanical, thermal, chemical.<\/li>\n<li><b>Notify<\/b> everyone affected that the machine will be shut down.<\/li>\n<li><b>Shut down<\/b> the equipment by the normal method.<\/li>\n<li><b>Isolate<\/b> every energy source at its isolation point.<\/li>\n<li><b>Lock and tag:<\/b> each worker applies their own lock and tag.<\/li>\n<li><b>Release stored energy:<\/b> bleed pressure, block parts that could move, discharge capacitors.<\/li>\n<li><b>Verify:<\/b> try to start the machine and test for zero energy before work begins.<\/li>\n<li><b>Restore:<\/b> clear tools and people, then each lock is removed only by the person who applied it.<\/li>\n<\/ul>\n<h2>Where the hierarchy fits<\/h2>\n<p>LOTO is an administrative control supported by hardware. Good design pushes the risk further up the ladder: isolation points that are easy to reach and lock, interlocked guards, and fewer tasks that need someone inside the danger zone.<\/p>\n", "take": ["Work down the hierarchy: eliminate first, PPE last.", "Every worker applies their own lock; only they remove it.", "Always verify zero energy before work starts."], "src": [["NIOSH: Hierarchy of controls", "https://www.cdc.gov/niosh/hierarchy-of-controls/"], ["OSHA: Control of hazardous energy (lockout/tagout)", "https://www.osha.gov/control-hazardous-energy"]]}];
+  const view = document.getElementById('view');
+  const nav = document.getElementById('nav'), btn = document.getElementById('menuBtn'), links = document.getElementById('navLinks');
+  const head = document.getElementById('home');
+  const onScroll = () => { const h = document.querySelector('.a-head') || head; nav.classList.toggle('scrolled', scrollY > 8); nav.classList.toggle('on-dark', h.getBoundingClientRect().bottom > 72); };
+  onScroll(); addEventListener('scroll', onScroll, {passive:true});
+  btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); });
+  links.addEventListener('click', e => { if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); } });
+
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const U = (id, user, name) => ({id, user, name});
+  const MEDIA = {
+    'iso-45001-revision-draft-2026': {cover:'iso-cover', alt:'Two site supervisors in hard hats and hi-vis vests reviewing a document on site', cc:U('IvEYfb-3B70','ront73','Ronnakorn Triraganon'), fig:'iso-inline', figAlt:'Hi-vis vests and orange hard hats hanging in a row', fc:U('wjHdeYmI-XU','tanyapaquet','Tanya Paquet'), figCap:'Health hazards and well-being get more weight in the draft revision.', after:1, quote:'Keep conforming to ISO 45001:2018 until the new edition is published.', qsrc:'Current guidance from certification bodies'},
+    'climate-change-amendment-iso-45001-14001': {cover:'climate-cover', alt:'Wind turbines on dry, sandy land under a blue sky', cc:U('tTv6Lo5uQVQ','rabihshasha','Rabih Shasha'), fig:'climate-inline', figAlt:'A construction crane silhouetted against an orange sunset', fc:U('oSX8gS7bp90','fkakkus','Fatih Kaan'), figCap:'For site work, climate shows up as heat, storms and flooding.', after:2, quote:'The requirement is to consider whether climate change is relevant, and to record that decision.', qsrc:'ISO 45001:2018/Amd 1:2024, clause 4.1'},
+    'heat-stress-construction-sites': {cover:'heat-cover', alt:'Scaffolding silhouetted against a bright orange sky at sunset', cc:U('u5gHL6Ry-44','troyscanon','Troy Mortier'), fig:'heat-inline', figAlt:'Construction workers in hard hats and face masks on site', fc:U('cXOmuS-iKPE','mufidpwt','Mufid Majnun'), figCap:'A buddy system helps workers spot early signs of heat illness in each other.', after:1, quote:'Heat stroke is a medical emergency: cool the worker and call for help at once.', qsrc:'NIOSH heat stress guidance'},
+    'psychosocial-risk-iso-45003': {cover:'psych-cover', alt:'A worker in a yellow hard hat and glasses standing with arms crossed next to an electrical panel', cc:U('zWOgsj3j0wA','emmages','Emmanuel Ikwuegbu'), quote:'Psychosocial risks should be managed like any other risk, through the same management system.', qsrc:'ISO position on ISO 45003', after:1},
+    'nebosh-igc-ig1-ig2-explained': {cover:'nebosh-cover', alt:'A training room with people seated facing a projector screen', cc:U('1-aA2Fadydc','heyquilia','Quilia'), fig:'nebosh-inline', figAlt:'A gloved hand writing on a checklist on a clipboard', fc:U('9tA7YYd9XuA','silverkblack','Vitaly Gariev'), figCap:'IG2 is a practical risk assessment carried out in a real workplace.', after:0, quote:'Both units must be passed to receive the full certificate.', qsrc:'NEBOSH IGC guide'},
+    'hierarchy-of-controls-and-loto': {cover:'loto-cover', alt:'Workers in yellow hard hats repairing large industrial machinery', cc:U('nJo5fYZ_OK0','kennyzhang29','Kenny'), fig:'loto-inline', figAlt:'A worker operating machinery in a factory', fc:U('FP_DJBVtwdw','cmrcn_','Cemrecan Yurtman'), figCap:'Isolation points should be easy to reach, lock and verify.', after:1, quote:'Each lock is removed only by the person who applied it.', qsrc:'OSHA control of hazardous energy'}
+  };
+  const img = k => `assets/blog/${k}.jpg`;
+  const credit = c => `Photo: <a href="https://unsplash.com/photos/${c.id}" target="_blank" rel="noopener">${esc(c.name)}</a> on Unsplash`;
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./,''); } catch(e) { return ''; } };
+  const cats = ['All', ...new Set(POSTS.map(p => p.cat)), 'OHS', 'EHS'];
+  let filter = 'All';
+
+  const card = (p, i, arr) => `<a class="post-card${i === 0 && filter === 'All' ? ' feat' : ''}${filter === 'All' && i === arr.length - 1 && i > 0 ? ' wide' : ''}" href="#${p.slug}">
+      <img class="pc-img" src="${img(MEDIA[p.slug].cover)}" alt="" loading="lazy">
+      <span class="pc-b"><span class="meta"><span class="chip-f">${esc(p.field)}</span><span>${esc(p.cat)}</span><span>${esc(p.read)} read</span></span>
+      <h2>${esc(p.title)}</h2><span class="dek">${esc(p.dek)}</span><span class="more">Read the note</span></span></a>`;
+
+  function list() {
+    const shown = POSTS.filter(p => filter === 'All' || p.cat === filter || p.field === filter);
+    document.body.classList.remove('reading');
+    view.innerHTML = `<div class="wrap"><div class="filters" role="group" aria-label="Filter posts">${cats.map(c => `<button type="button" data-c="${esc(c)}" aria-pressed="${c === filter}">${esc(c)}</button>`).join('')}</div>
+      <div class="posts">${shown.map(card).join('')}</div></div>`;
+    view.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => { filter = b.dataset.c; list(); }));
+    document.title = 'Field notes | Abdul Rehman, HSE Officer';
+  }
+
+  function article(p) {
+    const m = MEDIA[p.slug], i = POSTS.indexOf(p);
+    document.body.classList.add('reading');
+    // number the h2s, add ids, insert figure + callout
+    const tmp = document.createElement('div'); tmp.innerHTML = p.body;
+    const hs = [...tmp.querySelectorAll('h2')];
+    hs.forEach((h, k) => { h.id = 's' + (k + 1); h.innerHTML = `<span class="n">${String(k + 1).padStart(2,'0')}</span><span>${h.innerHTML}</span>`; });
+    if (m.quote && hs[m.after + 1]) hs[m.after + 1].insertAdjacentHTML('beforebegin', `<aside class="callout"><p>${esc(m.quote)}<small>${esc(m.qsrc)}</small></p></aside>`);
+    if (m.fig) { const t = hs[m.after] || hs[0]; let el = t.nextElementSibling; while (el && el.nextElementSibling && el.nextElementSibling.tagName !== 'H2' && el.tagName !== 'UL') el = el.nextElementSibling;
+      (el || t).insertAdjacentHTML('afterend', `<figure class="fig"><img src="${img(m.fig)}" alt="${esc(m.figAlt)}" loading="lazy"><figcaption>${esc(m.figCap)} ${credit(m.fc)}</figcaption></figure>`); }
+    const toc = hs.map(h => `<li><a href="#${p.slug}" data-s="${h.id}">${esc(h.textContent.replace(/^\d+/,''))}</a></li>`).join('');
+    const rel = POSTS.filter(x => x !== p).sort((x, y) => (y.cat === p.cat) - (x.cat === p.cat)).slice(0, 3);
+    view.innerHTML = `<article>
+      <header class="a-head"><div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="#all">Field notes</a><span aria-hidden="true">/</span><span>${esc(p.cat)}</span></nav>
+        <div class="a-kicker"><span class="tag">${esc(p.field)}</span><span>${esc(p.cat)}</span></div>
+        <h1>${esc(p.title)}</h1>
+        <p class="lead">${esc(p.dek)}</p>
+        <div class="a-meta">
+          <span class="who"><img src="assets/portrait.jpg" alt=""><span><b>Abdul Rehman</b>HSE Officer / Safety Supervisor</span></span>
+          <span class="facts"><span>${esc(p.date)}</span><span>${esc(p.read)} read</span><span>${p.src.length} sources</span></span>
+          <button class="copy" type="button" id="copyLink">Copy link</button>
+        </div>
+      </div></header>
+      <figure class="cover"><img src="${img(m.cover)}" alt="${esc(m.alt)}"><figcaption>${credit(m.cc)}</figcaption></figure>
+      <div class="wrap">
+        <div class="a-body">
+          <aside class="a-side"><div class="stick">
+            <nav class="toc" aria-label="On this page"><h2>On this page</h2><ol>${toc}</ol></nav>
+            <section class="sum" aria-label="Key takeaways"><h2>Key takeaways</h2><ol>${p.take.map(t => `<li>${esc(t)}</li>`).join('')}</ol></section>
+          </div></aside>
+          <div class="prose">${tmp.innerHTML}</div>
+        </div>
+        <div class="a-foot"><div>
+          <section class="refs"><h2>Sources</h2><ol>${p.src.map(r => `<li><span><a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])}</a><span class="dom">${esc(host(r[1]))}</span></span></li>`).join('')}</ol></section>
+          <p class="disc">General information for awareness, not legal advice. Always follow the law and procedures that apply to your site.</p>
+          <aside class="bio"><img src="assets/portrait.jpg" alt=""><div><small>Written by</small><b>Abdul Rehman</b><p>HSE Officer / Safety Supervisor with construction and textile experience. NEBOSH IGC, IOSH Managing Safely, OSHA 30.</p>
+            <div class="acts"><a class="p" href="index.html#contact">Contact Abdul</a><a class="s" href="index.html#experience">View experience</a></div></div></aside>
+        </div></div>
+        <section class="related" aria-labelledby="rel-t"><div class="rh"><h2 id="rel-t">Keep reading</h2><a href="#all">All field notes</a></div>
+          <div class="rel-grid">${rel.map(x => `<a class="rc" href="#${x.slug}"><img src="${img(MEDIA[x.slug].cover)}" alt="" loading="lazy"><div><small>${esc(x.field)} · ${esc(x.cat)} · ${esc(x.read)} read</small><h3>${esc(x.title)}</h3></div></a>`).join('')}</div>
+        </section>
+      </div>
+    </article>`;
+    document.title = p.title + ' | Abdul Rehman';
+    // TOC clicks + active section
+    const tocLinks = [...view.querySelectorAll('.toc a')];
+    tocLinks.forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.getElementById(a.dataset.s).scrollIntoView({behavior: rm ? 'auto' : 'smooth'}); }));
+    const heads = [...view.querySelectorAll('.prose h2')];
+    spy = () => { let cur = heads[0]; heads.forEach(h => { if (h.getBoundingClientRect().top < 140) cur = h; }); tocLinks.forEach(a => a.classList.toggle('on', cur && a.dataset.s === cur.id)); };
+    spy();
+    const cb = document.getElementById('copyLink');
+    cb.addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); cb.textContent = 'Link copied'; } catch (e) { cb.textContent = 'Copy failed'; } setTimeout(() => cb.textContent = 'Copy link', 2000); });
+  }
+
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let spy = () => {};
+  const bar = document.getElementById('progress');
+  addEventListener('scroll', () => {
+    if (document.body.classList.contains('reading')) { const art = view.querySelector('.prose'); if (art) { const r = art.getBoundingClientRect(); const t = Math.min(1, Math.max(0, (innerHeight * .3 - r.top) / r.height)); bar.style.transform = `scaleX(${t})`; } spy(); }
+    else bar.style.transform = 'scaleX(0)';
+  }, {passive: true});
+
+  function route(scroll) {
+    const slug = location.hash.slice(1);
+    const p = POSTS.find(x => x.slug === slug);
+    if (p) { article(p); scrollTo(0, 0); }
+    else { list(); if (scroll && slug === 'all') view.scrollIntoView(); }
+    onScroll();
+  }
+  addEventListener('hashchange', () => route(true));
+  route(!!location.hash);
+}
+</script>
+<script>
+/* CV download: normal hosting uses <a download>; inside Claude's artifact viewer use the downloads capability */
+(function(){
+  if(!(window.claude && typeof window.claude.use==='function')) return;
+  var links=[].slice.call(document.querySelectorAll('a[download]'));
+  var dlP=window.claude.use('downloads');
+  var toast=document.createElement('div');
+  toast.setAttribute('role','status');
+  toast.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;max-width:min(92vw,460px);background:#111;color:#fff;font:14px/1.45 Inter,system-ui,sans-serif;padding:12px 16px;border-radius:8px;display:none';
+  document.body.appendChild(toast);
+  function say(t){toast.textContent=t;toast.style.display='block';clearTimeout(say.t);say.t=setTimeout(function(){toast.style.display='none'},5000);}
+  links.forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      dlP.then(function(dl){
+        if(!dl){say('Download is not available in this preview. Email hseabdulrehman273@gmail.com to get the CV.');return;}
+        return fetch(a.getAttribute('href')).then(function(r){if(!r.ok) throw {code:'unavailable'};return r.blob();})
+          .then(function(b){return dl.save({filename:'Abdul-Rehman-HSE-CV.pdf',data:b});})
+          .catch(function(err){ if(err&&err.code==='declined') return; say('Could not save the CV here. Email hseabdulrehman273@gmail.com to get it.'); });
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
