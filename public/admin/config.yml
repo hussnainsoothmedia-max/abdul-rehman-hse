@@ -8,8 +8,8 @@ backend:
   branch: main
   auth_type: pkce
   base_url: https://auth.decapbridge.com
-  auth_endpoint: /sites/a7120822-d9cd-4d08-aca8-409de6ddb83c/pkce
-  auth_token_endpoint: /sites/a7120822-d9cd-4d08-aca8-409de6ddb83c/token
+  auth_endpoint: /sites/8dda3ed3-cf50-4c65-96c0-e357d3bcda35/pkce
+  auth_token_endpoint: /sites/8dda3ed3-cf50-4c65-96c0-e357d3bcda35/token
   gateway_url: https://gateway.decapbridge.com
   commit_messages:
     create: "Add post: {{slug}}"
