@@ -5,7 +5,7 @@
 # (see ADMIN-SETUP.md) and paste the backend lines it gives you here.
 backend:
   name: github
-  repo: OWNER/abdul-rehman-hse
+  repo: hussnainsoothmedia-max/abdul-rehman-hse
   branch: main
   commit_messages:
     create: "Add post: {{slug}}"
